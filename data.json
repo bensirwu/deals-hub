@@ -1,4 +1,5 @@
 {
+ "updated_at": "2026-12-23 06:23",
  "deals": [
   {
    "cat": "機票",
@@ -466,14 +467,6 @@
   },
   {
    "cat": "吃喝日常",
-   "title": "星巴克今日(12/22)11:00-20:00買一送一",
-   "detail": "耶誕快樂分享日：兩杯大杯以上同容量冰熱口味，其中一杯招待，每人每次至多買二送二、須當場領取；PTT省錢板12/22轉載新聞",
-   "code": "",
-   "deadline": "2026-12-22",
-   "source": "https://travel.udn.com/travel/story/7186/9954760"
-  },
-  {
-   "cat": "吃喝日常",
    "title": "迷客夏聖誕雙杯99元(12/23-12/25)",
    "detail": "一般門市現場買太妃伯爵布朗拿鐵(L)+指定醇濃鮮奶茶系列(M)組合價99元；大苑子同期刺波輕檸大杯2杯119元",
    "code": "",
@@ -570,14 +563,6 @@
   },
   {
    "cat": "住宿",
-   "title": "易遊網今日限定全球訂房滿8,826折886",
-   "detail": "整理站12/22情報、尚未官方查證：12/22今日限定隱藏碼，另全球機票1%碼ezkolf1；結帳以App顯示為準",
-   "code": "2026bye",
-   "deadline": "2026-12-22",
-   "source": "https://siaotanren.com/deals/2026-12-22/"
-  },
-  {
-   "cat": "住宿",
    "title": "Expedia玉山卡滿6,000折10%",
    "detail": "玉山EXUNI10、台新RICHART10，滿NT$6,000折10%，EXUNI10至2027/6/30前訂，須經銀行專頁",
    "code": "EXUNI10",
@@ -623,7 +608,102 @@
    "code": "",
    "deadline": "2026-12-27",
    "source": "https://taiwan17go.com/wqe155/"
+  },
+  {
+   "cat": "特賣快閃",
+   "title": "🧸拉拉熊×illusie300聯名12/21日本開賣 ¥330起",
+   "detail": "San-X官方12/22公布：San-X Universe原創雜貨13種（拉拉熊/角落小夥伴/趴趴熊），迷你毛巾/拉鍊袋¥330、環保袋/午餐盒¥550，全國illusie300門市（部分除外）陸續販售",
+   "code": "",
+   "deadline": "",
+   "source": "https://www.san-x.co.jp/zh-TW/blog/2026-12-post-0924020/"
+  },
+  {
+   "cat": "特賣快閃",
+   "title": "🧸拉拉熊專門店1月滿額贈生肖疊疊馬克杯",
+   "detail": "San-X官方：拉拉熊商店買拉拉熊商品滿¥4,400先到先得贈生肖設計堆疊馬克杯，送完為止；名古屋PARCO店/福岡PARCO店1/2首賣、名古屋店1/3首賣，線上1/4起",
+   "code": "",
+   "deadline": "",
+   "source": "https://www.san-x.co.jp/zh-TW/store-blogs/2026-12-post-0439330/"
+  },
+  {
+   "cat": "特賣快閃",
+   "title": "🧸拉拉熊×鬼滅之刃快閃店2027/1/9起巡迴",
+   "detail": "東京有樂町丸井1/9-1/24、大阪LUCUA 2/19-2/28、福岡博多丸井3/20-3/28、札幌4/3-4/18；名古屋無場次，福岡場在九州行程可留意",
+   "code": "",
+   "deadline": "2027-04-18",
+   "source": "https://wwo.jp/rilakkuma-kimetsu-popup-shop/"
+  },
+  {
+   "cat": "特賣快閃",
+   "title": "🧸拉拉熊口袋紙巾袋吉祥物 ¥2,420",
+   "detail": "San-X官方：Anicraft拉拉熊口袋紙巾袋吉祥物共2種，2026年12月下旬起陸續販售",
+   "code": "",
+   "deadline": "",
+   "source": "https://www.san-x.co.jp/zh-TW/blog/2026-12-post-0846070/"
+  },
+  {
+   "cat": "優惠碼",
+   "title": "Klook週週限時5折：12/23晚10點日韓場",
+   "detail": "整理文資訊：12/23 22:00日韓指定商品5折、12/25台灣指定5折、12/27全球體驗5折，限量、部分限App，以Klook活動頁為準",
+   "code": "",
+   "deadline": "2026-12-27",
+   "source": "https://cubelv.com/share/5a0fbf4b4b3f2cd2433d4c2a/%E8%81%AF%E7%9B%9F%E8%A1%8C%E9%8A%B7-12-20-%E6%97%A5-%E5%86%B7%E6%B0%A3%E5%9C%98%E6%8E%A5%E5%86%AC%E8%87%B3-%E6%9A%96%E7%89%A9%E8%88%87%E8%B7%A8%E5%B9%B4%E9%80%A3%E5%81%87%E8%A1%8B%E7%A8%8B%E6%9C%80%E5%A5%BD%E6%8E%A8"
+  },
+  {
+   "cat": "吃喝日常",
+   "title": "[PTT省錢板] 三商炸雞8塊桶179元至12/23",
+   "detail": "小道消息·尚未查證：8塊滋汁腿排塊桶179元（原360）、喇嘴無骨雞塊69元，至12/23，PTT轉貼冬至優惠整理",
+   "code": "",
+   "deadline": "2026-12-23",
+   "source": "https://www.ptt.cc/bbs/Lifeismoney/M.1797918215.A.E4D.html"
+  },
+  {
+   "cat": "吃喝日常",
+   "title": "必勝客平日外帶大披薩199元/漢堡王買一送一",
+   "detail": "整理文資訊：必勝客平日外帶13吋大披薩199元10款；漢堡王年終吃堡狂歡券至2027/1/1；摩斯第二件半價至1/3，以官方券面為準",
+   "code": "",
+   "deadline": "2027-01-03",
+   "source": "https://www.ptt.cc/bbs/Lifeismoney/M.1797918215.A.E4D.html"
+  },
+  {
+   "cat": "吃喝日常",
+   "title": "85度C 12/24平安夜大杯咖啡第2杯30元",
+   "detail": "整理文資訊：12/24全台門市大杯咖啡（含鉑金）同品項第2杯30元，每人限3組，以門市公告為準",
+   "code": "",
+   "deadline": "2026-12-24",
+   "source": "https://www.ptt.cc/bbs/Lifeismoney/M.1797918215.A.E4D.html"
+  },
+  {
+   "cat": "吃喝日常",
+   "title": "五桐號Uber買一送一至12/29/可不可第2杯6折",
+   "detail": "整理文資訊：五桐號Uber Eats指定飲品買一送一至12/29；可不可大杯白玉紅茶等第2杯6折至2027/1/3",
+   "code": "",
+   "deadline": "2027-01-03",
+   "source": "https://www.ptt.cc/bbs/Lifeismoney/M.1797918215.A.E4D.html"
+  },
+  {
+   "cat": "特賣快閃",
+   "title": "麗寶OUTLET耶誕：Timberland三件3折至12/27",
+   "detail": "即日起至2027/1/3滿3,000抽獎；Timberland全台獨家三件3折至12/27；12/30-1/10城企家族聯合特賣服飾1折起、野獸國IP服飾四件1,000",
+   "code": "",
+   "deadline": "2027-01-10",
+   "source": "https://www.ctee.com.tw/news/20261219700230-439902"
+  },
+  {
+   "cat": "品牌折扣",
+   "title": "名古屋PARCO Grand Bazaar 1/2-1/11",
+   "detail": "名古屋PARCO冬大特賣2027/1/2-1/11；名古屋榮三越/ラシック1/2初賣、松坂屋名古屋1/3初賣，福袋數量有限",
+   "code": "",
+   "deadline": "2027-01-11",
+   "source": "https://www.tabemaro.jp/column/new-years-sale/"
+  },
+  {
+   "cat": "特賣快閃",
+   "title": "曼陀珠快閃店微風松高12/24-12/26",
+   "detail": "首度在台快閃，闖關免費拍貼、限量雞蛋糕，社群互動抽巨型分享包與溫泉住宿",
+   "code": "",
+   "deadline": "2026-12-26",
+   "source": "https://www.chinatimes.com/newspapers/20261222000660-260113"
   }
- ],
- "updated_at": "2026-12-22 18:40"
+ ]
 }
