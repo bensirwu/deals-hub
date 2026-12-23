@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-23 12:23",
+ "updated_at": "2026-12-23 18:23",
  "deals": [
   {
    "cat": "機票",
@@ -420,10 +420,10 @@
   {
    "cat": "優惠碼",
    "title": "蝦皮12/25商城日滿2,000回饋25%蝦幣",
-   "detail": "2026/12/25單日；另有全站滿800折100今年最後一檔（整理文資訊，領券條件以蝦皮App為準）",
+   "detail": "12/25 00:00起整點搶：商城滿1,000折200（00/10點）、商城9折最高折2,000、滿2,000回饋25%蝦幣上限1,000（00/12/16/19點）、全站滿800折100；限App、數量有限，以蝦皮活動頁為準",
    "code": "",
    "deadline": "2026-12-25",
-   "source": "https://www.callingtaiwan.com.tw/%E8%9D%A6%E7%9A%AE%E6%8A%98%E6%89%A3%E7%A2%BC-shopee"
+   "source": "https://vocus.cc/article/6b2a845afd89780001684f79"
   },
   {
    "cat": "優惠碼",
@@ -643,11 +643,11 @@
   },
   {
    "cat": "優惠碼",
-   "title": "Klook週週限時5折：12/23晚10點日韓場",
-   "detail": "整理文資訊：12/23 22:00日韓指定商品5折、12/25台灣指定5折、12/27全球體驗5折，限量、部分限App，以Klook活動頁為準",
-   "code": "",
+   "title": "Klook週週限時5折：今晚12/23 22:00日韓場 WINTERJPKR1223",
+   "detail": "APP限定、無低消、限量：12/23 22:00日韓5折碼WINTERJPKR1223、12/25 22:00台灣5折碼WINTERTW1225、12/27 22:00行程體驗5折碼WINTERTAH1227，以Klook活動頁為準",
+   "code": "WINTERJPKR1223",
    "deadline": "2026-12-27",
-   "source": "https://cubelv.com/share/5a0fbf4b4b3f2cd2433d4c2a/%E8%81%AF%E7%9B%9F%E8%A1%8C%E9%8A%B7-12-20-%E6%97%A5-%E5%86%B7%E6%B0%A3%E5%9C%98%E6%8E%A5%E5%86%AC%E8%87%B3-%E6%9A%96%E7%89%A9%E8%88%87%E8%B7%A8%E5%B9%B4%E9%80%A3%E5%81%87%E8%A1%8B%E7%A8%8B%E6%9C%80%E5%A5%BD%E6%8E%A8"
+   "source": "https://timtingtravel.com/klook-promo-code/"
   },
   {
    "cat": "吃喝日常",
@@ -920,6 +920,166 @@
    "code": "CAN2684",
    "deadline": "2026-12-31",
    "source": "https://www.dcard.tw/@ya230822/post/262529418"
+  },
+  {
+   "cat": "特賣快閃",
+   "title": "🧸苗栗耶誕城拉拉熊+角落小夥伴雙展區至2027/2/21",
+   "detail": "苗北藝文中心拉拉熊音樂盒旋轉主燈（每晚5場燈光秀）、竹南運動公園角落小夥伴裝置，2026/11/20-2027/2/21每日17:00-23:00亮燈；12/24-12/27耶誕演唱會",
+   "code": "",
+   "deadline": "2027-02-21",
+   "source": "https://www.nownews.com/news/6901452"
+  },
+  {
+   "cat": "特賣快閃",
+   "title": "松山車站B1台日韓零食特賣10元起至12月底",
+   "detail": "松山車站地下1樓商店街（哈肯舖隔壁）工廠出清，10/19/29/39元起，含日韓零食；多為即期品先看保存期限，結束日以現場公告為準",
+   "code": "",
+   "deadline": "2026-12-31",
+   "source": "https://supertaste.tvbs.com.tw/food/363059"
+  },
+  {
+   "cat": "特賣快閃",
+   "title": "日本百年和菓子たねや快閃新光三越A11 12/26-1/15",
+   "detail": "滋賀150年名店首次海外現做工房，5款經典和菓子與限定栗子生銅鑼燒，台北信義新天地A11期間限定21天",
+   "code": "",
+   "deadline": "2027-01-15",
+   "source": "https://travel.udn.com/travel/story/7186/9954760"
+  },
+  {
+   "cat": "特賣快閃",
+   "title": "寶可夢30週年快閃：台南新光三越12/23開展",
+   "detail": "台南新光三越西門新天地本館6樓C區2026/12/23-2027/2/22；板橋大遠百9樓至2027/1/4，限定周邊以現場為準",
+   "code": "",
+   "deadline": "2027-02-22",
+   "source": "https://woman.udn.com/woman/story/123162/9913609?utm_source=facebook&utm_medium=udngpower&utm_campaign=fbpost"
+  },
+  {
+   "cat": "吃喝日常",
+   "title": "[PTT省錢板] 7-ELEVEN包裹安心取贈5元抵用券12/23-12/29",
+   "detail": "小道消息·尚未查證：取貨刷會員條碼/報電話，5元購物抵用券自動存入OPENPOINT兌換券，一次最多領5件，券效期至12/31 23:59",
+   "code": "",
+   "deadline": "2026-12-29",
+   "source": "https://www.ptt.cc/bbs/Lifeismoney/M.1797991877.A.BD3.html"
+  },
+  {
+   "cat": "信用卡",
+   "title": "[PTT省錢板] 元大卡iPASS MONEY滿168領50元儲值金",
+   "detail": "小道消息·尚未查證：先領券，iPASS MONEY綁元大信用卡於麥當勞/摩斯/三商巧福/拿坡里等指定通路單筆滿168，50元儲值金入帳，至12/31限量",
+   "code": "",
+   "deadline": "2026-12-31",
+   "source": "https://www.ptt.cc/bbs/Lifeismoney/M.1797956118.A.484.html"
+  },
+  {
+   "cat": "優惠碼",
+   "title": "[PTT省錢板] PChome感謝禮150P幣12/24-12/30",
+   "detail": "小道消息·尚未查證：部分帳號收到150P幣感謝禮（也有50P），先查PChome帳戶/信箱是否入帳，期限12/24-12/30",
+   "code": "",
+   "deadline": "2026-12-30",
+   "source": "https://www.ptt.cc/bbs/Lifeismoney/M.1797986764.A.DCA.html"
+  },
+  {
+   "cat": "3C購物",
+   "title": "[PTT省錢板] Apple Music免費1-3個月/Spotify 2個月84元",
+   "detail": "小道消息·尚未查證：Apple Music 0元試用（月數依帳號顯示）、Spotify Premium個人方案2個月84元至12/31（限24個月未用重訂優惠者）；不想續訂記得取消自動續訂",
+   "code": "",
+   "deadline": "2026-12-31",
+   "source": "https://www.ptt.cc/bbs/Lifeismoney/M.1797964179.A.7D9.html"
+  },
+  {
+   "cat": "吃喝日常",
+   "title": "foodpanda PRO肯德基午茶0元碼12/23-12/30",
+   "detail": "整理文資訊：優惠碼「肯德基請你吃」，原味蛋撻+香酥脆薯(小)+無糖茉莉綠茶(小)，PRO會員條件以App為準",
+   "code": "肯德基請你吃",
+   "deadline": "2026-12-30",
+   "source": "https://siaotanren.com/deals/2026-12-23/"
+  },
+  {
+   "cat": "優惠碼",
+   "title": "KKday阿拉斯加極光北美滿10,000享75折",
+   "detail": "整理文資訊：優惠碼26NA75，含阿拉斯加一日遊、加拿大黃刀鎮極光團，最高折2,550，效期未標示以結帳頁為準",
+   "code": "26NA75",
+   "deadline": "",
+   "source": "https://siaotanren.com/deals/2026-12-23/"
+  },
+  {
+   "cat": "優惠碼",
+   "title": "Uber新戶碼930回家最高折930至12/31",
+   "detail": "整理文資訊：首趟最高折200+指定乘車選項首次8折，整組最高930；既有用戶未用過指定選項首次8折最高760，以App券面為準",
+   "code": "930回家",
+   "deadline": "2026-12-31",
+   "source": "https://kb56.tw/uber-coupon/"
+  },
+  {
+   "cat": "住宿",
+   "title": "台北凱撒聖誕迎新連住專案12/23-12/28限時販售",
+   "detail": "官網限定連住專案，適用高鐵聯票優惠，不與升等券/折價券併用，房價以官網為準",
+   "code": "",
+   "deadline": "2026-12-28",
+   "source": "https://taipei.caesarpark.com.tw/news-detail/2026-Christmas-Flash-Promotion/"
+  },
+  {
+   "cat": "優惠碼",
+   "title": "蝦皮國泰聯名卡碼：滿5,000折500/滿3,000打9折",
+   "detail": "整理文資訊：MB12B50滿5,000折500至12/31、CUBMAL2612滿3,000打9折最高折500至12/25、SHPCUB1225商城日滿1,000折100；另聯邦UBSP2612/兆豐MEGASP2612商城滿3,000折220至12/31",
+   "code": "MB12B50",
+   "deadline": "2026-12-31",
+   "source": "https://goshare.pixnet.net/blog/posts/16034841887"
+  },
+  {
+   "cat": "吃喝日常",
+   "title": "7-ELEVEN不可思議咖啡館姓名中1字免費美式至1/5",
+   "detail": "姓名含「不/可/思/議」任一字憑證免費中杯冠軍美式（每店限50杯）；12/25當天大杯冠軍美式/拿鐵買2送2",
+   "code": "",
+   "deadline": "2027-01-05",
+   "source": "https://www.ettoday.net/news/20261223/3293371.htm"
+  },
+  {
+   "cat": "吃喝日常",
+   "title": "萊爾富APP美式買30送30/拿鐵買30送25至1/5",
+   "detail": "Hi-Life VIP APP整買零取：大杯美式1,350元（原2,700）、大杯拿鐵1,650元，可跨店分次領/轉贈，兌換至2027/11/5",
+   "code": "",
+   "deadline": "2027-01-05",
+   "source": "https://www.ettoday.net/news/20261223/3293371.htm"
+  },
+  {
+   "cat": "吃喝日常",
+   "title": "全家12/25-12/29阿里山咖啡/仙女奶茶第2杯10元",
+   "detail": "門市與APP：阿里山優遊吧綜合美式/拿鐵、仙女醇奶茶第2杯10元；滿688另有單品咖啡/哈根達斯/衛生紙好禮3選1",
+   "code": "",
+   "deadline": "2026-12-29",
+   "source": "https://www.nownews.com/news/6902989"
+  },
+  {
+   "cat": "吃喝日常",
+   "title": "7-ELEVEN APP濃萃美式/拿鐵12杯480元至12/31",
+   "detail": "行動隨時取大杯濃萃美式/拿鐵12杯480元（單杯40元）、珍奶12杯480元、西西里檸檬咖啡12杯670元",
+   "code": "",
+   "deadline": "2026-12-31",
+   "source": "https://www.nownews.com/news/6902989"
+  },
+  {
+   "cat": "吃喝日常",
+   "title": "CoCo百香雙響炮今日12/23買1送1（LINE好友禮）",
+   "detail": "至12/31珍奶39元/芒果綠茶29元續行；LINE好友禮線上限定莓好雙果茶/百香雙響炮/生椰職人拿鐵任選2杯85元，每人最多6張券",
+   "code": "",
+   "deadline": "2026-12-31",
+   "source": "https://travel.udn.com/travel/story/7186/9954760"
+  },
+  {
+   "cat": "優惠碼",
+   "title": "KKday年底88折碼KKDCDJP日本滿100減50（港元）",
+   "detail": "整理文資訊·尚未查證：預訂至12/31、出發至2027/3/31，日本碼KKDCDJP、一日遊KKDCDTOUR滿200減100（皆港元門檻），台灣帳戶是否適用以結帳頁為準；週五5折碼KKDCD50 12/25 10:00開搶",
+   "code": "KKDCDJP",
+   "deadline": "2026-12-31",
+   "source": "https://vocus.cc/article/6b2a2ae7fd89780001522c1c"
+  },
+  {
+   "cat": "品牌折扣",
+   "title": "日本UNIQLO/GU年末祭至12/31（名古屋可用）",
+   "detail": "UNIQLO年末祭12/18-12/31：HEATTECH 990円、針織2,990円，12/30-31滿10,000円贈毛毯；GU年末祭第二彈12/25-31，2027/1/1起新年祭",
+   "code": "",
+   "deadline": "2026-12-31",
+   "source": "https://premium.gamepedia.jp/shopping/archives/76686"
   }
  ]
 }
