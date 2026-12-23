@@ -1,317 +1,317 @@
 {
- "updated_at": "2026-12-24 00:23",
+ "updated_at": "2026-12-24 07:38",
  "deals": [
   {
    "cat": "機票",
-   "code": "",
-   "deadline": "2026-12-25",
+   "title": "星宇航空「飛越歲末」88折起",
    "detail": "台灣出發日本線經濟艙S/N/Q，出發至2027/6/30，春節部分日期除外，不能與聯名卡併用，只折未稅票價",
-   "source": "https://heywakeup.com.tw/air-ticket-deals/",
-   "title": "星宇航空「飛越歲末」88折起"
+   "code": "",
+   "deadline": "2026-12-25",
+   "source": "https://heywakeup.com.tw/air-ticket-deals/"
   },
   {
    "cat": "機票",
-   "code": "",
-   "deadline": "2026-12-25",
+   "title": "華航67週年慶台灣出發88折",
    "detail": "自營國際線基本票價88折，出發至2027/8/31，旺季除外",
-   "source": "https://heywakeup.com.tw/air-ticket-deals/",
-   "title": "華航67週年慶台灣出發88折"
-  },
-  {
-   "cat": "機票",
    "code": "",
    "deadline": "2026-12-25",
-   "detail": "台灣出發指定航線，日韓/澳洲經濟艙V，只折未稅票價",
-   "source": "https://heywakeup.com.tw/air-ticket-deals/",
-   "title": "長榮「歲末歡遊迎新年」81折起"
+   "source": "https://heywakeup.com.tw/air-ticket-deals/"
   },
   {
    "cat": "機票",
+   "title": "長榮「歲末歡遊迎新年」81折起",
+   "detail": "台灣出發指定航線，日韓/澳洲經濟艙V，只折未稅票價",
+   "code": "",
+   "deadline": "2026-12-25",
+   "source": "https://heywakeup.com.tw/air-ticket-deals/"
+  },
+  {
+   "cat": "機票",
+   "title": "國泰雙12日本線每張折NT$600",
+   "detail": "台北→東京成田/大阪/名古屋來回經濟艙，國泰會員，限首840張，先用完提前結束",
    "code": "CXJPNW26",
    "deadline": "2026-12-31",
-   "detail": "台北→東京成田/大阪/名古屋來回經濟艙，國泰會員，限首840張，先用完提前結束",
-   "source": "https://heywakeup.com.tw/air-ticket-discount-code/",
-   "title": "國泰雙12日本線每張折NT$600"
+   "source": "https://heywakeup.com.tw/air-ticket-discount-code/"
   },
   {
    "cat": "機票",
+   "title": "國泰雙12香港線每張折NT$500",
+   "detail": "台北/高雄→香港來回，萬事達卡付款，限首1,200張",
    "code": "CXHKGW26",
    "deadline": "2026-12-31",
-   "detail": "台北/高雄→香港來回，萬事達卡付款，限首1,200張",
-   "source": "https://heywakeup.com.tw/air-ticket-discount-code/",
-   "title": "國泰雙12香港線每張折NT$500"
+   "source": "https://heywakeup.com.tw/air-ticket-discount-code/"
   },
   {
    "cat": "機票",
+   "title": "星宇菲律賓線折NT$1,000",
+   "detail": "台北往返馬尼拉/宿霧/克拉克經濟艙，限量400份",
    "code": "JX2026PDOT",
    "deadline": "2026-12-31",
-   "detail": "台北往返馬尼拉/宿霧/克拉克經濟艙，限量400份",
-   "source": "https://www.skyscanner.com.tw/flights/advice/flight-deals-for-taiwan-departures",
-   "title": "星宇菲律賓線折NT$1,000"
+   "source": "https://www.skyscanner.com.tw/flights/advice/flight-deals-for-taiwan-departures"
   },
   {
    "cat": "機票",
+   "title": "星宇玉山卡雪梨/奧克蘭折NT$3,000",
+   "detail": "限玉山星宇聯名卡付款、單人成人來回，限量1,000份，不可與聯名卡9/95折併用",
    "code": "Z26WSDAK3000",
    "deadline": "2026-12-31",
-   "detail": "限玉山星宇聯名卡付款、單人成人來回，限量1,000份，不可與聯名卡9/95折併用",
-   "source": "https://www.skyscanner.com.tw/flights/advice/flight-deals-for-taiwan-departures",
-   "title": "星宇玉山卡雪梨/奧克蘭折NT$3,000"
+   "source": "https://www.skyscanner.com.tw/flights/advice/flight-deals-for-taiwan-departures"
   },
   {
    "cat": "機票",
+   "title": "虎航樂虎卡最高85折",
+   "detail": "持樂虎卡經專屬頁買來回票，全航線適用；虎航年末999促銷12/18已結束，酷航/捷星/樂桃目前無新檔",
    "code": "",
    "deadline": "2026-12-31",
-   "detail": "持樂虎卡經專屬頁買來回票，全航線適用；虎航年末999促銷12/18已結束，酷航/捷星/樂桃目前無新檔",
-   "source": "https://heywakeup.com.tw/air-ticket-deals/",
-   "title": "虎航樂虎卡最高85折"
+   "source": "https://heywakeup.com.tw/air-ticket-deals/"
   },
   {
    "cat": "機票",
+   "title": "易遊網週三機票未稅滿6,000折300",
+   "detail": "App下單國際機票，每週一10:00開領、週三下單，最後一次開領12/28，不含行李加購",
    "code": "flight300",
    "deadline": "2026-12-30",
-   "detail": "App下單國際機票，每週一10:00開領、週三下單，最後一次開領12/28，不含行李加購",
-   "source": "https://heywakeup.com.tw/air-ticket-discount-code/",
-   "title": "易遊網週三機票未稅滿6,000折300"
+   "source": "https://heywakeup.com.tw/air-ticket-discount-code/"
   },
   {
    "cat": "機票",
+   "title": "雄獅週三/週六機票滿10,000折400",
+   "detail": "週三APP碼WED400、週六碼SAT400，限量，顯示滿額就是發完；活動結束日尚未查證",
    "code": "WED400",
    "deadline": "",
-   "detail": "週三APP碼WED400、週六碼SAT400，限量，顯示滿額就是發完；活動結束日尚未查證",
-   "source": "https://heywakeup.com.tw/liontravel/",
-   "title": "雄獅週三/週六機票滿10,000折400"
+   "source": "https://heywakeup.com.tw/liontravel/"
   },
   {
    "cat": "機票",
+   "title": "KKday AFTEE機票現折NT$1,000",
+   "detail": "AFTEE先享後付，不限金額，數量有限",
    "code": "AFTEEFLYDEC",
    "deadline": "2026-12-31",
-   "detail": "AFTEE先享後付，不限金額，數量有限",
-   "source": "https://heywakeup.com.tw/air-ticket-discount-code/",
-   "title": "KKday AFTEE機票現折NT$1,000"
+   "source": "https://heywakeup.com.tw/air-ticket-discount-code/"
   },
   {
    "cat": "機票",
+   "title": "國泰學生票最優9折",
+   "detail": "出發2026/12/1起，資格以官網為準",
    "code": "CXSTUDENT",
    "deadline": "2027-12-31",
-   "detail": "出發2026/12/1起，資格以官網為準",
-   "source": "https://heywakeup.com.tw/air-ticket-deals/",
-   "title": "國泰學生票最優9折"
+   "source": "https://heywakeup.com.tw/air-ticket-deals/"
   },
   {
    "cat": "住宿",
+   "title": "Booking.com年末優惠85折起",
+   "detail": "限參與活動住宿，折稅費前價格，2027/1/7前訂、2027/1/7前入住",
    "code": "",
    "deadline": "2027-01-07",
-   "detail": "限參與活動住宿，折稅費前價格，2027/1/7前訂、2027/1/7前入住",
-   "source": "https://heywakeup.com.tw/hotel-discount-code/",
-   "title": "Booking.com年末優惠85折起"
+   "source": "https://heywakeup.com.tw/hotel-discount-code/"
   },
   {
    "cat": "住宿",
+   "title": "Trip.com玉山卡飯店最高7%無上限",
+   "detail": "指定飯店5%、滿10,000享6%、滿15,000享7%，須從銀行指定連結進站、限預付房型，入住至2027/1/15",
    "code": "ESUN26H",
    "deadline": "2026-12-31",
-   "detail": "指定飯店5%、滿10,000享6%、滿15,000享7%，須從銀行指定連結進站、限預付房型，入住至2027/1/15",
-   "source": "https://pokem.tw/esun-2026-december-promo/",
-   "title": "Trip.com玉山卡飯店最高7%無上限"
+   "source": "https://pokem.tw/esun-2026-december-promo/"
   },
   {
    "cat": "住宿",
+   "title": "Agoda刷JCB訂日本飯店最高14%",
+   "detail": "以Agoda專屬頁為準；顯示價通常不含稅費，收費幣別不同最多加5%",
    "code": "",
    "deadline": "2027-03-31",
-   "detail": "以Agoda專屬頁為準；顯示價通常不含稅費，收費幣別不同最多加5%",
-   "source": "https://heywakeup.com.tw/hotel-discount-code/",
-   "title": "Agoda刷JCB訂日本飯店最高14%"
+   "source": "https://heywakeup.com.tw/hotel-discount-code/"
   },
   {
    "cat": "住宿",
+   "title": "Klook日本指定飯店住3晚最高5折",
+   "detail": "不用碼，入住至2027/3/31；最高折僅部分飯店日期，海外付款可能加1.5%手續費",
    "code": "",
    "deadline": "2027-02-28",
-   "detail": "不用碼，入住至2027/3/31；最高折僅部分飯店日期，海外付款可能加1.5%手續費",
-   "source": "https://dealcheckfree.com/posts/japan-travel-promo-codes.html",
-   "title": "Klook日本指定飯店住3晚最高5折"
+   "source": "https://dealcheckfree.com/posts/japan-travel-promo-codes.html"
   },
   {
    "cat": "住宿",
+   "title": "雄獅國外訂房滿12,000折1,000",
+   "detail": "國際訂房全產品，日本3晚以上容易過門檻",
    "code": "TKTHTL1000",
    "deadline": "2027-06-30",
-   "detail": "國際訂房全產品，日本3晚以上容易過門檻",
-   "source": "https://heywakeup.com.tw/liontravel/",
-   "title": "雄獅國外訂房滿12,000折1,000"
+   "source": "https://heywakeup.com.tw/liontravel/"
   },
   {
    "cat": "住宿",
+   "title": "雄獅國內外訂房滿8,000折800",
+   "detail": "預購2027年的房也能用；滿12,000改用TKTHTL1000較划算",
    "code": "CNYHTL800",
    "deadline": "2027-01-31",
-   "detail": "預購2027年的房也能用；滿12,000改用TKTHTL1000較划算",
-   "source": "https://heywakeup.com.tw/liontravel/",
-   "title": "雄獅國內外訂房滿8,000折800"
+   "source": "https://heywakeup.com.tw/liontravel/"
   },
   {
    "cat": "優惠碼",
+   "title": "蝦皮商城玉山卡滿3,000折220",
+   "detail": "限量200名，運費不計門檻",
    "code": "ESUNAP2612",
    "deadline": "2026-12-31",
-   "detail": "限量200名，運費不計門檻",
-   "source": "https://pokem.tw/esun-2026-december-promo/",
-   "title": "蝦皮商城玉山卡滿3,000折220"
+   "source": "https://pokem.tw/esun-2026-december-promo/"
   },
   {
    "cat": "優惠碼",
+   "title": "PChome中信卡滿2,000折100",
+   "detail": "限量1,000份",
    "code": "CTBC1212SSR",
    "deadline": "2026-12-31",
-   "detail": "限量1,000份",
-   "source": "https://pokem.tw/ctbc-2026-december-promo-roundup/",
-   "title": "PChome中信卡滿2,000折100"
+   "source": "https://pokem.tw/ctbc-2026-december-promo-roundup/"
   },
   {
    "cat": "優惠碼",
+   "title": "Klook國泰CUBE海外商品95折",
+   "detail": "最高折NT$1,000，每月限100名，每帳號1次，JR Pass/環球影城/迪士尼等不適用",
    "code": "CUBE269512",
    "deadline": "2026-12-31",
-   "detail": "最高折NT$1,000，每月限100名，每帳號1次，JR Pass/環球影城/迪士尼等不適用",
-   "source": "https://seautrip.com/blog/klook-kkday-promo-codes",
-   "title": "Klook國泰CUBE海外商品95折"
+   "source": "https://seautrip.com/blog/klook-kkday-promo-codes"
   },
   {
    "cat": "優惠碼",
+   "title": "Klook玉山卡全球樂園88折",
+   "detail": "最高折NT$1,000，每月1次",
    "code": "ESUNAT26912",
    "deadline": "2026-12-31",
-   "detail": "最高折NT$1,000，每月1次",
-   "source": "https://dealcheckfree.com/posts/japan-travel-promo-codes.html",
-   "title": "Klook玉山卡全球樂園88折"
+   "source": "https://dealcheckfree.com/posts/japan-travel-promo-codes.html"
   },
   {
    "cat": "優惠碼",
+   "title": "KKday日本行程93折",
+   "detail": "日本行程/體驗/包車/租車不限金額93折",
    "code": "26AWJPTOUR",
    "deadline": "2026-12-31",
-   "detail": "日本行程/體驗/包車/租車不限金額93折",
-   "source": "https://seautrip.com/blog/klook-kkday-promo-codes",
-   "title": "KKday日本行程93折"
+   "source": "https://seautrip.com/blog/klook-kkday-promo-codes"
   },
   {
    "cat": "優惠碼",
+   "title": "KKday日本冬季滿10,000折1,200",
+   "detail": "日本冬季行程/體驗適用",
    "code": "JPDEC261",
    "deadline": "2026-12-31",
-   "detail": "日本冬季行程/體驗適用",
-   "source": "https://seautrip.com/blog/klook-kkday-promo-codes",
-   "title": "KKday日本冬季滿10,000折1,200"
+   "source": "https://seautrip.com/blog/klook-kkday-promo-codes"
   },
   {
    "cat": "信用卡",
-   "code": "",
-   "deadline": "2026-12-31",
+   "title": "玉山蝦皮直營滿999折100",
    "detail": "免領券，全月限量10,000名，每歸戶限1次",
-   "source": "https://pokem.tw/esun-2026-december-promo/",
-   "title": "玉山蝦皮直營滿999折100"
+   "code": "",
+   "deadline": "2026-12-31",
+   "source": "https://pokem.tw/esun-2026-december-promo/"
   },
   {
    "cat": "信用卡",
-   "code": "",
-   "deadline": "2026-12-31",
+   "title": "中信OPEN錢包綁卡滿300享10%",
    "detail": "每月上限80點，免登錄",
-   "source": "https://pokem.tw/ctbc-2026-december-promo-roundup/",
-   "title": "中信OPEN錢包綁卡滿300享10%"
+   "code": "",
+   "deadline": "2026-12-31",
+   "source": "https://pokem.tw/ctbc-2026-december-promo-roundup/"
   },
   {
    "cat": "信用卡",
-   "code": "",
-   "deadline": "2026-12-31",
+   "title": "中信全聯週末日滿1,200贈360福利點",
    "detail": "每週六日，活動期間每張福利卡限領一次",
-   "source": "https://pokem.tw/ctbc-2026-december-promo-roundup/",
-   "title": "中信全聯週末日滿1,200贈360福利點"
+   "code": "",
+   "deadline": "2026-12-31",
+   "source": "https://pokem.tw/ctbc-2026-december-promo-roundup/"
   },
   {
    "cat": "信用卡",
-   "code": "",
-   "deadline": "2026-12-31",
+   "title": "合庫卡娜赫拉街口超商最高11%",
    "detail": "當期一般消費滿2,999，綁街口於四大超商/LINE Pay最高11%，每月最高刷1,000",
-   "source": "https://creditcards.com.tw/creditcard/convenience-store-credit-card/",
-   "title": "合庫卡娜赫拉街口超商最高11%"
+   "code": "",
+   "deadline": "2026-12-31",
+   "source": "https://creditcards.com.tw/creditcard/convenience-store-credit-card/"
   },
   {
    "cat": "信用卡",
-   "code": "",
-   "deadline": "2026-12-31",
+   "title": "將來支付超商滿100贈10點",
    "detail": "四大超商單筆滿100贈10 N點，每戶最高30點/月，總上限90,000點/月",
-   "source": "https://creditcards.com.tw/creditcard/convenience-store-credit-card/",
-   "title": "將來支付超商滿100贈10點"
+   "code": "",
+   "deadline": "2026-12-31",
+   "source": "https://creditcards.com.tw/creditcard/convenience-store-credit-card/"
   },
   {
    "cat": "信用卡",
+   "title": "玉山Unicard行動支付最高4.5%",
+   "detail": "百大行動支付類UP選4.5%（含一般1%）；超商、全聯、繳稅費不回饋",
    "code": "",
    "deadline": "2026-12-31",
-   "detail": "百大行動支付類UP選4.5%（含一般1%）；超商、全聯、繳稅費不回饋",
-   "source": "https://bankinginsighttw.com/scenes/mobile-pay/",
-   "title": "玉山Unicard行動支付最高4.5%"
+   "source": "https://bankinginsighttw.com/scenes/mobile-pay/"
   },
   {
    "cat": "3C購物",
+   "title": "日本Bic Camera訪日券最高7%",
+   "detail": "相機/家電/玩具7%、藥品美妝食品5%，用券後滿¥5,000，Apple/遊戲機等指定商品除外，可疊退稅",
    "code": "",
    "deadline": "2027-04-30",
-   "detail": "相機/家電/玩具7%、藥品美妝食品5%，用券後滿¥5,000，Apple/遊戲機等指定商品除外，可疊退稅",
-   "source": "https://www.investbrother.com/brother-academy/bic-camera-coupon-2026-2027/",
-   "title": "日本Bic Camera訪日券最高7%"
+   "source": "https://www.investbrother.com/brother-academy/bic-camera-coupon-2026-2027/"
   },
   {
    "cat": "3C購物",
-   "code": "",
-   "deadline": "2026-12-31",
+   "title": "玉山雙12分期回饋登錄提醒",
    "detail": "蝦皮/momo/PChome雙12消費期多已結束，但登錄擠在12/29-12/31，刷過的記得登錄搶名額",
-   "source": "https://pokem.tw/esun-2026-december-promo/",
-   "title": "玉山雙12分期回饋登錄提醒"
+   "code": "",
+   "deadline": "2026-12-31",
+   "source": "https://pokem.tw/esun-2026-december-promo/"
   },
   {
    "cat": "3C購物",
+   "title": "富邦PChome分期滿30,000送4,500",
+   "detail": "第四季單筆分期滿6,000送600/滿15,000送1,500/滿30,000送4,500，12/22 14:00起Fubon+登錄，限量",
    "code": "",
    "deadline": "2026-12-31",
-   "detail": "第四季單筆分期滿6,000送600/滿15,000送1,500/滿30,000送4,500，12/22 14:00起Fubon+登錄，限量",
-   "source": "https://pokem.tw/2026-double12-creditcard-guide/",
-   "title": "富邦PChome分期滿30,000送4,500"
+   "source": "https://pokem.tw/2026-double12-creditcard-guide/"
   },
   {
    "cat": "吃喝日常",
+   "title": "日本松本清訪日優惠券最高7%",
+   "detail": "滿¥10,000折3%、¥30,000折5%、¥50,000折7%，退稅扣3.3%手續費，出發前先存券",
    "code": "",
    "deadline": "2027-03-31",
-   "detail": "滿¥10,000折3%、¥30,000折5%、¥50,000折7%，退稅扣3.3%手續費，出發前先存券",
-   "source": "https://stancylife.com/japan-coupon/",
-   "title": "日本松本清訪日優惠券最高7%"
+   "source": "https://stancylife.com/japan-coupon/"
   },
   {
    "cat": "吃喝日常",
+   "title": "唐吉訶德訪日優惠券最高7%",
+   "detail": "含稅滿¥11,000折5%、¥33,000折7%，須現場開官方電子券頁，截圖不接受，期限以券頁為準",
    "code": "",
    "deadline": "",
-   "detail": "含稅滿¥11,000折5%、¥33,000折7%，須現場開官方電子券頁，截圖不接受，期限以券頁為準",
-   "source": "https://stancylife.com/japan-coupon/",
-   "title": "唐吉訶德訪日優惠券最高7%"
+   "source": "https://stancylife.com/japan-coupon/"
   },
   {
    "cat": "吃喝日常",
+   "title": "麥當勞APP大薯/雞塊/冰炫風買一送一",
+   "detail": "本週APP券，部分平日券至12/24、假日券至12/27，先看券面日期",
    "code": "",
    "deadline": "2026-12-27",
-   "detail": "本週APP券，部分平日券至12/24、假日券至12/27，先看券面日期",
-   "source": "https://supertaste.tvbs.com.tw/pack/363046",
-   "title": "麥當勞APP大薯/雞塊/冰炫風買一送一"
+   "source": "https://supertaste.tvbs.com.tw/pack/363046"
   },
   {
    "cat": "吃喝日常",
+   "title": "肯德基6塊炸雞+6顆蛋撻399元",
+   "detail": "經典分享桶優惠價399元，訂餐輸入代碼",
    "code": "50497",
    "deadline": "2027-01-04",
-   "detail": "經典分享桶優惠價399元，訂餐輸入代碼",
-   "source": "https://supertaste.tvbs.com.tw/pack/363046",
-   "title": "肯德基6塊炸雞+6顆蛋撻399元"
+   "source": "https://supertaste.tvbs.com.tw/pack/363046"
   },
   {
    "cat": "吃喝日常",
+   "title": "萊爾富特濃咖啡第2杯5元",
+   "detail": "大杯特濃美式/拿鐵同品項第2杯5元、特大杯第2杯10元，限當場領取",
    "code": "",
    "deadline": "2027-01-05",
-   "detail": "大杯特濃美式/拿鐵同品項第2杯5元、特大杯第2杯10元，限當場領取",
-   "source": "https://supertaste.tvbs.com.tw/pack/363046",
-   "title": "萊爾富特濃咖啡第2杯5元"
+   "source": "https://supertaste.tvbs.com.tw/pack/363046"
   },
   {
    "cat": "吃喝日常",
+   "title": "CoCo珍珠奶茶39元/芒果綠茶29元",
+   "detail": "大杯珍奶特價39元（原價60）、芒果綠茶29元（原價55），全台門市",
    "code": "",
    "deadline": "2026-12-31",
-   "detail": "大杯珍奶特價39元（原價60）、芒果綠茶29元（原價55），全台門市",
-   "source": "https://www.ptt.cc/bbs/Lifeismoney/M.1797918215.A.E4D.html",
-   "title": "CoCo珍珠奶茶39元/芒果綠茶29元"
+   "source": "https://www.ptt.cc/bbs/Lifeismoney/M.1797918215.A.E4D.html"
   },
   {
    "cat": "特賣快閃",
@@ -372,7 +372,7 @@
   {
    "cat": "特賣快閃",
    "title": "桃園龍潭Lee牛仔快閃出清12/24開跑",
-   "detail": "2026/12/24-2027/1/10，渴望園區體育館（龍潭渴望路428號），Lee服飾590元起、NB/adidas/Nike鞋款出清，實際價格以現場為準",
+   "detail": "12/24-2027/1/10 10:30-21:00，龍潭渴望園區體育館（渴望路428號）：Lee服飾590元起、牛仔長褲5折，NB/Nike/adidas鞋990元起任2雙折500、運動服2件5折，奇威2.5折起再69折，價格以現場為準",
    "code": "",
    "deadline": "2027-01-10",
    "source": "https://www.aloo.com.tw/event/346/"
@@ -428,8 +428,8 @@
   {
    "cat": "優惠碼",
    "title": "蝦皮星展卡商城滿3,000折220",
-   "code": "DBSSP2612",
    "detail": "2026/12/1-12/31，單筆滿NT$3,000於優惠券欄輸入現折220",
+   "code": "DBSSP2612",
    "deadline": "2026-12-31",
    "source": "https://www.callingtaiwan.com.tw/%E8%9D%A6%E7%9A%AE%E6%8A%98%E6%89%A3%E7%A2%BC-shopee"
   },
@@ -818,14 +818,6 @@
    "source": "https://www.ettoday.net/news/20261223/3293458.htm"
   },
   {
-   "cat": "吃喝日常",
-   "title": "[PTT省錢板] Uber Eats週三自取五折（今天12/23）",
-   "detail": "小道消息·尚未查證：12月週三自取優惠，12/23「週三好省」、12/30「週三好搶」，分眾發放、領券與上限以App為準",
-   "code": "",
-   "deadline": "2026-12-30",
-   "source": "https://www.ptt.cc/bbs/Lifeismoney/M.1797379348.A.4DC.html"
-  },
-  {
    "cat": "3C購物",
    "title": "[PTT省錢板] Whoscall進階版免費2個月",
    "detail": "小道消息·尚未查證：PTT網友分享南山人壽攤位優惠連結/QR領取，留言有Android成功經驗；資格、自動續訂與取消條件尚未查證，領取前先看方案頁",
@@ -1026,14 +1018,6 @@
    "source": "https://www.nownews.com/news/6902989"
   },
   {
-   "cat": "吃喝日常",
-   "title": "CoCo百香雙響炮今日12/23買1送1（LINE好友禮）",
-   "detail": "至12/31珍奶39元/芒果綠茶29元續行；LINE好友禮線上限定莓好雙果茶/百香雙響炮/生椰職人拿鐵任選2杯85元，每人最多6張券",
-   "code": "",
-   "deadline": "2026-12-31",
-   "source": "https://travel.udn.com/travel/story/7186/9954760"
-  },
-  {
    "cat": "優惠碼",
    "title": "KKday年底88折碼KKDCDJP日本滿100減50（港元）",
    "detail": "整理文資訊·尚未查證：預訂至12/31、出發至2027/3/31，日本碼KKDCDJP、一日遊KKDCDTOUR滿200減100（皆港元門檻），台灣帳戶是否適用以結帳頁為準；週五5折碼KKDCD50 12/25 10:00開搶",
@@ -1184,6 +1168,70 @@
    "code": "FCBHOT268512",
    "deadline": "2026-12-31",
    "source": "https://timtingtravel.com/klook-promo-code/"
+  },
+  {
+   "cat": "特賣快閃",
+   "title": "🧸拉拉熊Clover & Fruits水鑽吊飾今日12/24日本開賣 ¥989",
+   "detail": "San-X官方：拉拉熊Kirakira Clover & Fruits吊飾全10種（四葉草/蘋果等水鑽款），每款¥989含稅，2026/12/24發售，寶島社通路，台灣通路尚未查證",
+   "code": "",
+   "deadline": "",
+   "source": "https://www.san-x.co.jp/zh-TW/blog/2026-12-post-0555270/"
+  },
+  {
+   "cat": "吃喝日常",
+   "title": "🧸日本藏壽司×San-X Universe第二波滿額贈今日12/24起",
+   "detail": "日本藏壽司12/10-12/31聯名：拉拉熊布丁飲¥500、角落小夥伴餐點與扭蛋；12/24起單筆滿¥3,000贈2027年月曆（A4/A3），送完為止，外送平台不列入",
+   "code": "",
+   "deadline": "2026-12-31",
+   "source": "https://www.popdaily.com.tw/forum/japan/1690037"
+  },
+  {
+   "cat": "住宿",
+   "title": "Agoda刷Mastercard世界之極卡最高16%（上限US$60）",
+   "detail": "整理文資訊：Agoda指定入口預付適用房型，Mastercard世界之極16%上限US$60、JCB日本飯店最高14%，訂房至2027/3/31，稅費另計以結帳頁為準",
+   "code": "",
+   "deadline": "2027-03-31",
+   "source": "https://heywakeup.com.tw/hotel-discount-code/"
+  },
+  {
+   "cat": "住宿",
+   "title": "Trip.com日本深度旅遊：精選超級飯店最高4折一口價",
+   "detail": "整理文資訊：Trip.com日本深度旅遊活動頁精選超級飯店最高4折，推廣至2027/12/31、快閃場次以活動頁為準，限量且以結帳頁為準",
+   "code": "",
+   "deadline": "2027-12-31",
+   "source": "https://heywakeup.com.tw/hotel-discount-code/"
+  },
+  {
+   "cat": "信用卡",
+   "title": "台新Richart卡綁台新Pay超商3.8%無上限至2027/3/31",
+   "detail": "整理文資訊：台新帳戶自動扣繳後切換Pay著刷，綁台新Pay於四大超商享3.8%台新Point無上限，1點折抵NT$1帳單",
+   "code": "",
+   "deadline": "2027-03-31",
+   "source": "https://creditcards.com.tw/creditcard/convenience-store-credit-card/"
+  },
+  {
+   "cat": "信用卡",
+   "title": "中信LINE Pay卡單筆滿399回饋最優5%（月上限40點）",
+   "detail": "整理文資訊：中信LINE Pay卡單筆滿NT$399享LINE POINTS最優5%，每月上限40點，活動條件以中信公告為準",
+   "code": "",
+   "deadline": "2026-12-31",
+   "source": "https://icard.ai/cards/ratable/channel_concept%2F5db2862c6bc9ba0d89ad90e5?filters=%7B%22banks%22%3A%5B%7B%22id%22%3A%22channel_concept%2F5dccdfb182d7a71059d90688%22%7D%5D%7D"
+  },
+  {
+   "cat": "3C購物",
+   "title": "momo家電年終慶12/31滿額登記抽萬元家電",
+   "detail": "整理文資訊：12/16-12/31指定家電當日滿NT$10,000可登記抽萬元家電（每人每日一次），12/31 14:00開放滿額登記贈，以momo活動頁為準",
+   "code": "",
+   "deadline": "2026-12-31",
+   "source": "https://cubelv.com/share/5a0fbf4b4b3f2cd2433d4c2a/%E8%81%AF%E7%9B%9F%E8%A1%8C%E9%8A%B7-12-20-%E6%97%A5-%E5%86%B7%E6%B0%A3%E9%98%B3%E6%8E%A5%E5%86%AC%E8%87%B3-%E6%9A%96%E7%89%A9%E8%88%87%E8%B7%A8%E5%B9%B4%E9%80%A3%E5%81%87%E8%A1%8C%E7%A8%8B%E6%9C%80%E5%A5%BD%E6%8E%A8"
+  },
+  {
+   "cat": "吃喝日常",
+   "title": "21風味館12款指定餐點買一送一55元起至12/30",
+   "detail": "本週優惠整理：12款指定餐點買一送一、55元起至12/30，品項與門市以官方公告為準",
+   "code": "",
+   "deadline": "2026-12-30",
+   "source": "https://supertaste.tvbs.com.tw/pack/363046"
   }
  ]
 }
