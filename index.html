@@ -6,7 +6,7 @@
 <script>
 let deals=[],cur='全部';
 fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{const bear=x=>(x.title+x.detail).includes('拉拉熊')?0:1;deals=d.deals.slice().sort((a,b)=>bear(a)-bear(b)||((a.deadline||'9999')<(b.deadline||'9999')?-1:1));document.getElementById('upd').textContent='最後更新：'+d.updated_at+' · 共'+deals.length+'檔';render()});
-function render(){const cats=['全部',...new Set(deals.map(x=>x.cat))];
+function render(){const order=['拉拉熊','機票','住宿','優惠碼','信用卡','3C購物','吃喝日常','特賣快閃','品牌折扣'];const cats=['全部',...order.filter(c=>deals.some(x=>x.cat==c)),...new Set(deals.map(x=>x.cat).filter(c=>!order.includes(c)))];
 document.getElementById('tabs').innerHTML=cats.map(c=>`<button class="${c==cur?'on':''}" onclick="cur='${c}';render()">${c}</button>`).join('');
 const now=new Date();document.getElementById('grid').innerHTML=deals.filter(x=>cur=='全部'||x.cat==cur).map(x=>{
 const left=x.deadline?Math.ceil((new Date(x.deadline+'T23:59:59+08:00')-now)/86400000):null;
