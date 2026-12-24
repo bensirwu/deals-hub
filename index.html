@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>便宜訊息整理站</title>
-<meta name="description" content="每6小時收集一次的便宜訊息：拉拉熊、機票、住宿、優惠碼、特賣快閃、品牌折扣、信用卡、3C購物、吃喝日常。">
+<meta name="description" content="每6小時收集一次的便宜訊息：疑似Bug、拉拉熊、機票、住宿、優惠碼、特賣快閃、品牌折扣、信用卡、3C購物、吃喝日常。">
 <style>
 *{box-sizing:border-box}
 body{font-family:-apple-system,BlinkMacSystemFont,'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif;background:#fff7e6;margin:0;color:#33261a;line-height:1.55;-webkit-text-size-adjust:100%}
@@ -54,9 +54,9 @@ footer{padding:8px 18px 26px;text-align:center;color:#8a6d4b;font-size:.86rem;li
 <nav class="tabs" id="tabs" aria-label="優惠分類"></nav></div>
 <section class="top5" id="top5" aria-label="今日最殺Top5"></section>
 <main class="grid" id="grid"></main>
-<footer>每6小時只收集一次，同一份資料同步更新本頁與空間版 · 拉拉熊全部歸在「拉拉熊」分類（不置頂） · 可依期限／折扣／最新排序，過期自動不顯示<br>價格、期限與條件以來源頁面為準；標「尚未查證」者下單前請先點來源確認 · 阿芝整理</footer>
+<footer>每6小時只收集一次，同一份資料同步更新本頁與空間版 · 拉拉熊全部歸在「拉拉熊」分類（不置頂）· 疑似Bug可能被取消/不保證出票 · 可依期限／折扣／最新排序，過期自動不顯示<br>價格、期限與條件以來源頁面為準；標「尚未查證」者下單前請先點來源確認 · 阿芝整理</footer>
 <script>
-const ORDER=['拉拉熊','機票','住宿','優惠碼','特賣快閃','品牌折扣','信用卡','3C購物','吃喝日常'];
+const ORDER=['疑似Bug','拉拉熊','機票','住宿','優惠碼','特賣快閃','品牌折扣','信用卡','3C購物','吃喝日常'];
 let deals=[],cur='全部',query='',codeOnly=false,todayOnly=false,sortMode='deadline',region='';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isBear=x=>x.cat==='拉拉熊'||/拉拉熊|リラックマ|rilakkuma/i.test(x.title+x.detail);
