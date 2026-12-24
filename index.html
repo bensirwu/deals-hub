@@ -13,7 +13,7 @@ h1{margin:0;font-size:1.65rem;line-height:1.25;letter-spacing:.02em}
 .search input:focus{outline:3px solid rgba(255,255,255,.55);outline-offset:1px}
 .search button{border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:9px 16px;font-weight:800;font-family:inherit;font-size:.95rem;cursor:pointer}
 .search button.on{background:#fff;color:#be123c}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;background:#fff3d6;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(120,72,20,.14);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.toolbar{position:sticky;top:0;z-index:30;background:#fff3d6;box-shadow:0 2px 10px rgba(120,72,20,.14);padding:8px 14px 4px}.toolbar .search{margin:0 auto;max-width:1024px}.toolbar .search input{border-color:#e11d48}.toolbar .search button{border-color:#e11d48;color:#be123c;background:#fff}.toolbar .search button.on{background:#e11d48;color:#fff}.filters{display:flex;gap:8px;flex-wrap:wrap;max-width:1024px;margin:8px auto 4px}.filters select,.filters button{border:2px solid #e11d48;background:#fff;color:#be123c;border-radius:999px;padding:7px 12px;font-weight:800;font-family:inherit;cursor:pointer}.filters button.on{background:#e11d48;color:#fff}.top5{max-width:1024px;margin:0 auto;padding:14px 14px 0}.top5 h2{margin:0 0 10px;color:#be123c}.topgrid{display:grid;gap:10px}@media(min-width:760px){.topgrid{grid-template-columns:repeat(5,1fr)}}.topcard{background:linear-gradient(135deg,#fff1f2,#fff7e6);border:2px solid #e11d48;border-radius:14px;padding:12px}.topcard .rank{font-size:1.4rem;font-weight:900;color:#e11d48}.bigdisc{display:inline-block;background:#e11d48;color:#fff;font-weight:900;font-size:1.05rem;border-radius:10px;padding:4px 12px;margin:6px 0}.saveline{font-weight:800;color:#92400e}.region,.spec{display:inline-block;background:#e0f2fe;color:#075985;border-radius:999px;padding:2px 10px;font-weight:800;font-size:.82rem}.spec{background:#ede9fe;color:#5b21b6}.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 14px 10px;background:#fff3d6;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:0 0 auto;border:2px solid #e11d48;background:#fff;color:#be123c;border-radius:999px;padding:8px 14px;font-weight:800;font-family:inherit;font-size:.95rem;white-space:nowrap;cursor:pointer;min-height:40px}
 .tabs button.on{background:#e11d48;color:#fff}
@@ -42,17 +42,22 @@ footer{padding:8px 18px 26px;text-align:center;color:#8a6d4b;font-size:.86rem;li
 <header><div class="wrap">
 <h1>🏷️ 便宜訊息整理站</h1>
 <p id="upd">載入中…</p>
-<div class="search">
-<input id="q" type="search" placeholder="搜尋：拉拉熊、星宇、買一送一、PTT…" aria-label="搜尋優惠">
-<button id="codeOnly" type="button" aria-pressed="false">只看有優惠碼</button>
-</div>
 </div></header>
-<nav class="tabs" id="tabs" aria-label="優惠分類"></nav>
+<div class="toolbar"><div class="search">
+<input id="q" type="search" placeholder="搜尋：星宇、買一送一、PTT、拉拉熊…" aria-label="搜尋優惠">
+<button id="codeOnly" type="button" aria-pressed="false">只看有優惠碼</button>
+<button id="todayOnly" type="button" aria-pressed="false">今天可用</button>
+</div><div class="filters">
+<label>排序 <select id="sortSel" aria-label="排序方式"><option value="deadline">期限近→遠</option><option value="discount">折扣大→小</option><option value="newest">最新收集</option></select></label>
+<label>地區 <select id="regionSel" aria-label="地區篩選"><option value="">全部地區</option></select></label>
+</div>
+<nav class="tabs" id="tabs" aria-label="優惠分類"></nav></div>
+<section class="top5" id="top5" aria-label="今日最殺Top5"></section>
 <main class="grid" id="grid"></main>
-<footer>每6小時只收集一次，同一份資料同步更新本頁與空間版 · 拉拉熊全部歸在「拉拉熊」分類 · 依期限由近到遠排序，過期自動不顯示<br>價格、期限與條件以來源頁面為準；標「尚未查證」者下單前請先點來源確認 · 阿芝整理</footer>
+<footer>每6小時只收集一次，同一份資料同步更新本頁與空間版 · 拉拉熊全部歸在「拉拉熊」分類（不置頂） · 可依期限／折扣／最新排序，過期自動不顯示<br>價格、期限與條件以來源頁面為準；標「尚未查證」者下單前請先點來源確認 · 阿芝整理</footer>
 <script>
 const ORDER=['拉拉熊','機票','住宿','優惠碼','特賣快閃','品牌折扣','信用卡','3C購物','吃喝日常'];
-let deals=[],cur='全部',query='',codeOnly=false;
+let deals=[],cur='全部',query='',codeOnly=false,todayOnly=false,sortMode='deadline',region='';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isBear=x=>x.cat==='拉拉熊'||/拉拉熊|リラックマ|rilakkuma/i.test(x.title+x.detail);
 function taipeiToday(){return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'})}
@@ -62,8 +67,9 @@ function daysLeft(deadline){
 }
 function hostOf(url){try{return new URL(url).hostname.replace(/^www\./,'')}catch(e){return '來源'}}
 fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
-  deals=(d.deals||[]).filter(x=>!x.deadline||daysLeft(x.deadline)>=0)
-    .sort((a,b)=>(isBear(b)-isBear(a))||((a.deadline||'9999-12-31')<(b.deadline||'9999-12-31')?-1:1));
+  deals=(d.deals||[]).map((x,i)=>({...x,_i:i})).filter(x=>!x.deadline||daysLeft(x.deadline)>=0);
+  const regs=[...new Set(deals.map(x=>x.region||'全台/線上'))];
+  document.getElementById('regionSel').innerHTML='<option value="">全部地區</option>'+regs.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('');
   const bearN=deals.filter(isBear).length;
   document.getElementById('upd').textContent=
     '最後收集：'+d.updated_at+'（台灣時間）'+(d.reviewed_at?' · 整理修正：'+d.reviewed_at:'')+
@@ -71,11 +77,24 @@ fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   render();
 }).catch(()=>{document.getElementById('upd').textContent='資料載入失敗，請重新整理再試。'});
 document.getElementById('q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render()});
+document.getElementById('todayOnly').addEventListener('click',e=>{
+  todayOnly=!todayOnly;e.currentTarget.classList.toggle('on',todayOnly);
+  e.currentTarget.setAttribute('aria-pressed',todayOnly);render();
+});
+document.getElementById('sortSel').addEventListener('change',e=>{sortMode=e.target.value;render()});
+document.getElementById('regionSel').addEventListener('change',e=>{region=e.target.value;render()});
 document.getElementById('codeOnly').addEventListener('click',e=>{
   codeOnly=!codeOnly;e.currentTarget.classList.toggle('on',codeOnly);
   e.currentTarget.setAttribute('aria-pressed',codeOnly);render();
 });
+function discScore(x){const t=(x.discount||'')+' '+(x.saveText||'')+' '+x.title;let m=t.match(/([\d.]+)折/);if(m)return (10-parseFloat(m[1]))*20; m=t.match(/折NT\$([\d,]+)|最高(?:折|省|現折)([\d,]+)|省([\d,]+)元|送([\d,]+)/);if(m)return Math.min(90,parseInt((m[1]||m[2]||m[3]||m[4]).replace(/,/g,''))/200); if(/買一送一|免費/.test(t))return 80; m=t.match(/回饋([\d.]+)%/);if(m)return parseFloat(m[1])*4; return 10}
+function sorted(list){const a=[...list];if(sortMode==='discount')a.sort((x,y)=>discScore(y)-discScore(x)||((x.deadline||'9999')<(y.deadline||'9999')?-1:1));else if(sortMode==='newest')a.sort((x,y)=>x._i-y._i);else a.sort((x,y)=>((x.deadline||'9999-12-31')<(y.deadline||'9999-12-31')?-1:(x.deadline||'')>(y.deadline||'')?1:x._i-y._i));return a}
+function renderTop5(){
+  const top=[...deals].sort((a,b)=>(discScore(b)+(a.deadline&&daysLeft(a.deadline)<=3?30:0))-(discScore(a)+(b.deadline&&daysLeft(b.deadline)<=3?30:0))).slice(0,5);
+  document.getElementById('top5').innerHTML='<h2>🔥 今日最殺 Top 5</h2><div class="topgrid">'+top.map((x,i)=>`<article class="topcard"><div class="rank">#${i+1}</div><div class="cat">${esc(x.cat)} · ${esc(x.region||'全台/線上')}</div><h3>${esc(x.title)}</h3>${x.discount?`<div class="bigdisc">${esc(x.discount)}</div>`:''}${x.saveText?`<p class="saveline">約省／門檻：${esc(x.saveText)}</p>`:''}<p class="detail">${x.deadline?'至 '+esc(x.deadline):'期限未明示'}</p>${x.source?`<a href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">來源 ↗</a>`:''}</article>`).join('')+'</div>';
+}
 function render(){
+  renderTop5();
   const cats=['全部',...ORDER.filter(c=>deals.some(x=>x.cat===c)),
     ...new Set(deals.map(x=>x.cat).filter(c=>!ORDER.includes(c)))];
   document.getElementById('tabs').innerHTML=cats.map(c=>{
@@ -83,9 +102,10 @@ function render(){
     return `<button type="button" class="${c===cur?'on':''}" aria-pressed="${c===cur}" data-cat="${esc(c)}">${esc(c)}<span class="n">${n}</span></button>`;
   }).join('');
   document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{cur=b.dataset.cat;render()});
-  const list=deals.filter(x=>
-    (cur==='全部'||x.cat===cur)&&(!codeOnly||x.code)&&
-    (!query||(x.title+' '+x.detail+' '+(x.code||'')+' '+x.cat).toLowerCase().includes(query)));
+  const list=sorted(deals.filter(x=>
+    (cur==='全部'||x.cat===cur)&&(!codeOnly||x.code)&&(!region||(x.region||'全台/線上')===region)&&
+    (!todayOnly||!x.deadline||daysLeft(x.deadline)>=0)&&
+    (!query||(x.title+' '+x.detail+' '+(x.code||'')+' '+x.cat+' '+(x.merchant||'')+' '+(x.region||'')).toLowerCase().includes(query))));
   document.getElementById('grid').innerHTML=list.map(x=>{
     const bear=isBear(x),left=x.deadline?daysLeft(x.deadline):null;
     const dl=left===null?'<span class="dl none">期限未明示・以來源為準</span>'
@@ -94,8 +114,11 @@ function render(){
     const code=x.code?`<p>優惠碼 <span class="code" role="button" tabindex="0" data-code="${esc(x.code)}">${esc(x.code)}（點我複製）</span></p>`:'';
     const src=x.source?`<a href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">來源：${esc(hostOf(x.source))} ↗</a>`:'<span>來源：尚未查證</span>';
     return `<article class="card${bear?' bear':''}${left!==null&&left<=3?' urgent':''}">
-      ${bear?'<div><span class="bearbadge">🧸 拉拉熊優先</span></div>':''}
-      <div class="cat">${esc(x.cat)}</div><h3>${esc(x.title)}</h3>
+      ${bear?'<div><span class="bearbadge">🧸 拉拉熊</span></div>':''}
+      <div class="cat">${esc(x.cat)}${x.merchant?' · '+esc(x.merchant):''}</div><h3>${esc(x.title)}</h3>
+      ${x.discount?`<div><span class="bigdisc">${esc(x.discount)}</span></div>`:''}
+      ${x.saveText?`<p class="saveline">約省／門檻：${esc(x.saveText)}</p>`:''}
+      <p><span class="region">📍 ${esc(x.region||'全台/線上')}</span>${x.spec?` <span class="spec">規格：${esc(x.spec)}</span>`:''}</p>
       <p class="detail">${esc(x.detail)}</p>${code}
       <div class="meta">${dl}${unv}${src}</div></article>`;
   }).join('')||'<p class="empty">這個分類／搜尋條件目前沒有優惠，換個關鍵字看看。</p>';
