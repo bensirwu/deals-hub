@@ -1,14 +1,108 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>便宜訊息整理站</title>
-<style>body{font-family:-apple-system,'Noto Sans TC',sans-serif;background:#fff7e6;margin:0;color:#33261a}header{background:linear-gradient(135deg,#e11d48,#f59e0b);color:#fff;padding:26px 18px}h1{margin:0;font-size:1.7rem}.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#fff3d6;position:sticky;top:0}.tabs button{border:2px solid #e11d48;background:#fff;color:#e11d48;border-radius:999px;padding:7px 16px;font-weight:700;white-space:nowrap}.tabs button.on{background:#e11d48;color:#fff}.grid{padding:14px;display:grid;gap:12px;max-width:900px;margin:0 auto}.card{background:#fff;border:2px dashed #f59e0b;border-radius:14px;padding:14px}.card.urgent{border-color:#e11d48;background:#fff1f2}.card.bear{border:3px solid #b45309;background:linear-gradient(135deg,#fff7e6,#ffe4e6);box-shadow:0 4px 14px rgba(180,83,9,.25)}.bearbadge{display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:2px 10px;font-weight:800;font-size:.85rem}.cat{color:#e11d48;font-weight:800}.code{background:#fff7e6;border:1px dashed #e11d48;padding:4px 10px;border-radius:8px;font-family:monospace;cursor:pointer}.dl{color:#b45309;font-weight:700}.dl.hot{color:#e11d48}footer{padding:16px;text-align:center;color:#8a6d4b;font-size:.85rem}</style></head>
-<body><header><h1>🏷️ 便宜訊息整理站</h1><p id="upd"></p></header><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div>
-<footer>每6小時自動收集整理 · 依期限由近到遠排序 · 價格與期限以來源官方頁面為準 · 阿芝整理</footer>
+<meta name="description" content="每6小時收集一次的便宜訊息：拉拉熊、機票、住宿、優惠碼、特賣快閃、品牌折扣、信用卡、3C購物、吃喝日常。">
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif;background:#fff7e6;margin:0;color:#33261a;line-height:1.55;-webkit-text-size-adjust:100%}
+header{background:linear-gradient(135deg,#e11d48,#f59e0b);color:#fff;padding:22px 18px 18px}
+.wrap{max-width:1024px;margin:0 auto}
+h1{margin:0;font-size:1.65rem;line-height:1.25;letter-spacing:.02em}
+#upd{margin:.45rem 0 0;font-size:.92rem;opacity:.95}
+.search{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.search input{flex:1 1 220px;min-width:0;border:2px solid rgba(255,255,255,.85);border-radius:999px;padding:10px 16px;font-size:1rem;font-family:inherit;background:#fff;color:#33261a}
+.search input:focus{outline:3px solid rgba(255,255,255,.55);outline-offset:1px}
+.search button{border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:9px 16px;font-weight:800;font-family:inherit;font-size:.95rem;cursor:pointer}
+.search button.on{background:#fff;color:#be123c}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;background:#fff3d6;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(120,72,20,.14);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;border:2px solid #e11d48;background:#fff;color:#be123c;border-radius:999px;padding:8px 14px;font-weight:800;font-family:inherit;font-size:.95rem;white-space:nowrap;cursor:pointer;min-height:40px}
+.tabs button.on{background:#e11d48;color:#fff}
+.tabs .n{font-size:.78rem;font-weight:700;opacity:.75;margin-left:4px}
+.grid{padding:14px;display:grid;gap:12px;max-width:1024px;margin:0 auto}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr;padding:18px}}
+.card{background:#fff;border:2px dashed #f59e0b;border-radius:14px;padding:14px 16px;box-shadow:0 1px 4px rgba(120,72,20,.08);display:flex;flex-direction:column}
+.card.urgent{border-color:#e11d48;background:#fff1f2}
+.card.bear{border:3px solid #b45309;background:linear-gradient(135deg,#fff7e6,#ffe4e6);box-shadow:0 4px 14px rgba(180,83,9,.22)}
+.bearbadge{display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:2px 10px;font-weight:800;font-size:.82rem;margin-bottom:6px}
+.cat{color:#be123c;font-weight:800;font-size:.88rem}
+.card h3{margin:.3rem 0 .45rem;font-size:1.08rem;line-height:1.4;overflow-wrap:anywhere}
+.card p{margin:.35rem 0;overflow-wrap:anywhere}
+.detail{color:#5b4632;font-size:.95rem}
+.code{display:inline-block;background:#fff7e6;border:1.5px dashed #e11d48;padding:5px 12px;border-radius:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;cursor:pointer;overflow-wrap:anywhere}
+.meta{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:.9rem}
+.dl{color:#92400e;font-weight:800;background:#fef3c7;border-radius:999px;padding:2px 10px}
+.dl.hot{color:#fff;background:#e11d48}
+.dl.none{color:#8a6d4b;background:#f5ead6;font-weight:700}
+.unv{color:#92400e;background:#fde68a;border-radius:999px;padding:2px 10px;font-weight:800}
+.meta a{color:#be123c;font-weight:800;text-underline-offset:3px}
+.empty{grid-column:1/-1;text-align:center;color:#8a6d4b;padding:36px 0;font-weight:700}
+footer{padding:8px 18px 26px;text-align:center;color:#8a6d4b;font-size:.86rem;line-height:1.7}
+</style></head>
+<body>
+<header><div class="wrap">
+<h1>🏷️ 便宜訊息整理站</h1>
+<p id="upd">載入中…</p>
+<div class="search">
+<input id="q" type="search" placeholder="搜尋：拉拉熊、星宇、買一送一、PTT…" aria-label="搜尋優惠">
+<button id="codeOnly" type="button" aria-pressed="false">只看有優惠碼</button>
+</div>
+</div></header>
+<nav class="tabs" id="tabs" aria-label="優惠分類"></nav>
+<main class="grid" id="grid"></main>
+<footer>每6小時只收集一次，同一份資料同步更新本頁與空間版 · 拉拉熊全部歸在「拉拉熊」分類 · 依期限由近到遠排序，過期自動不顯示<br>價格、期限與條件以來源頁面為準；標「尚未查證」者下單前請先點來源確認 · 阿芝整理</footer>
 <script>
-let deals=[],cur='全部';
-fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{const bear=x=>(x.title+x.detail).includes('拉拉熊')?0:1;deals=d.deals.slice().sort((a,b)=>bear(a)-bear(b)||((a.deadline||'9999')<(b.deadline||'9999')?-1:1));document.getElementById('upd').textContent='最後更新：'+d.updated_at+' · 共'+deals.length+'檔';render()});
-function render(){const order=['拉拉熊','機票','住宿','優惠碼','信用卡','3C購物','吃喝日常','特賣快閃','品牌折扣'];const cats=['全部',...order.filter(c=>deals.some(x=>x.cat==c)),...new Set(deals.map(x=>x.cat).filter(c=>!order.includes(c)))];
-document.getElementById('tabs').innerHTML=cats.map(c=>`<button class="${c==cur?'on':''}" onclick="cur='${c}';render()">${c}</button>`).join('');
-const now=new Date();document.getElementById('grid').innerHTML=deals.filter(x=>cur=='全部'||x.cat==cur).map(x=>{
-const left=x.deadline?Math.ceil((new Date(x.deadline+'T23:59:59+08:00')-now)/86400000):null;
-const isBear=(x.title+x.detail).includes('拉拉熊');return `<div class="card${isBear?' bear':''}${left!==null&&left>=0&&left<=3?' urgent':''}">${isBear?'<span class="bearbadge">🧸 拉拉熊優先</span> ':''}<div class="cat">${x.cat}</div><h3>${x.title}</h3><p>${x.detail}</p>${x.code?`<p>優惠碼 <span class="code" onclick="navigator.clipboard.writeText('${x.code}');this.textContent='已複製 ${x.code}'">${x.code}（點我複製）</span></p>`:''}${left!==null?`<p class="dl${left<=3?' hot':''}">${left<0?'已結束':left===0?'今天到期！':'剩 '+left+' 天'}（至 ${x.deadline}）</p>`:''}${x.source?`<p><a href="${x.source}" target="_blank">來源連結</a></p>`:'<p>來源：尚未查證</p>'}</div>`}).join('')||'<p>這類暫時沒有優惠</p>'}
+const ORDER=['拉拉熊','機票','住宿','優惠碼','特賣快閃','品牌折扣','信用卡','3C購物','吃喝日常'];
+let deals=[],cur='全部',query='',codeOnly=false;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isBear=x=>x.cat==='拉拉熊'||/拉拉熊|リラックマ|rilakkuma/i.test(x.title+x.detail);
+function taipeiToday(){return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'})}
+function daysLeft(deadline){
+  const a=Date.parse(deadline+'T00:00:00Z'),b=Date.parse(taipeiToday()+'T00:00:00Z');
+  return Math.round((a-b)/86400000);
+}
+function hostOf(url){try{return new URL(url).hostname.replace(/^www\./,'')}catch(e){return '來源'}}
+fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  deals=(d.deals||[]).filter(x=>!x.deadline||daysLeft(x.deadline)>=0)
+    .sort((a,b)=>(isBear(b)-isBear(a))||((a.deadline||'9999-12-31')<(b.deadline||'9999-12-31')?-1:1));
+  const bearN=deals.filter(isBear).length;
+  document.getElementById('upd').textContent=
+    '最後收集：'+d.updated_at+'（台灣時間）'+(d.reviewed_at?' · 整理修正：'+d.reviewed_at:'')+
+    ' · 共'+deals.length+'檔 · 拉拉熊專屬分類'+bearN+'檔';
+  render();
+}).catch(()=>{document.getElementById('upd').textContent='資料載入失敗，請重新整理再試。'});
+document.getElementById('q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render()});
+document.getElementById('codeOnly').addEventListener('click',e=>{
+  codeOnly=!codeOnly;e.currentTarget.classList.toggle('on',codeOnly);
+  e.currentTarget.setAttribute('aria-pressed',codeOnly);render();
+});
+function render(){
+  const cats=['全部',...ORDER.filter(c=>deals.some(x=>x.cat===c)),
+    ...new Set(deals.map(x=>x.cat).filter(c=>!ORDER.includes(c)))];
+  document.getElementById('tabs').innerHTML=cats.map(c=>{
+    const n=c==='全部'?deals.length:deals.filter(x=>x.cat===c).length;
+    return `<button type="button" class="${c===cur?'on':''}" aria-pressed="${c===cur}" data-cat="${esc(c)}">${esc(c)}<span class="n">${n}</span></button>`;
+  }).join('');
+  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{cur=b.dataset.cat;render()});
+  const list=deals.filter(x=>
+    (cur==='全部'||x.cat===cur)&&(!codeOnly||x.code)&&
+    (!query||(x.title+' '+x.detail+' '+(x.code||'')+' '+x.cat).toLowerCase().includes(query)));
+  document.getElementById('grid').innerHTML=list.map(x=>{
+    const bear=isBear(x),left=x.deadline?daysLeft(x.deadline):null;
+    const dl=left===null?'<span class="dl none">期限未明示・以來源為準</span>'
+      :`<span class="dl${left<=3?' hot':''}">${left===0?'今天截止！':left===1?'明天截止':'剩 '+left+' 天'}（至 ${esc(x.deadline)}）</span>`;
+    const unv=/尚未查證|小道消息/.test(x.detail)?'<span class="unv">尚未查證</span>':'';
+    const code=x.code?`<p>優惠碼 <span class="code" role="button" tabindex="0" data-code="${esc(x.code)}">${esc(x.code)}（點我複製）</span></p>`:'';
+    const src=x.source?`<a href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">來源：${esc(hostOf(x.source))} ↗</a>`:'<span>來源：尚未查證</span>';
+    return `<article class="card${bear?' bear':''}${left!==null&&left<=3?' urgent':''}">
+      ${bear?'<div><span class="bearbadge">🧸 拉拉熊優先</span></div>':''}
+      <div class="cat">${esc(x.cat)}</div><h3>${esc(x.title)}</h3>
+      <p class="detail">${esc(x.detail)}</p>${code}
+      <div class="meta">${dl}${unv}${src}</div></article>`;
+  }).join('')||'<p class="empty">這個分類／搜尋條件目前沒有優惠，換個關鍵字看看。</p>';
+  document.querySelectorAll('.code').forEach(el=>{
+    const copy=()=>{navigator.clipboard&&navigator.clipboard.writeText(el.dataset.code);
+      el.textContent='已複製 '+el.dataset.code;};
+    el.onclick=copy;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();copy()}};
+  });
+}
 </script></body></html>
