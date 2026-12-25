@@ -13,7 +13,7 @@ h1{margin:0;font-size:1.65rem;line-height:1.25;letter-spacing:.02em}
 .search input:focus{outline:3px solid rgba(255,255,255,.55);outline-offset:1px}
 .search button{border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:9px 16px;font-weight:800;font-family:inherit;font-size:.95rem;cursor:pointer}
 .search button.on{background:#fff;color:#be123c}
-.toolbar{position:sticky;top:0;z-index:30;background:#fff3d6;box-shadow:0 2px 10px rgba(120,72,20,.14);padding:8px 14px 4px}.toolbar .search{margin:0 auto;max-width:1024px}.toolbar .search input{border-color:#e11d48}.toolbar .search button{border-color:#e11d48;color:#be123c;background:#fff}.toolbar .search button.on{background:#e11d48;color:#fff}.filters{display:flex;gap:8px;flex-wrap:wrap;max-width:1024px;margin:8px auto 4px}.filters select,.filters button{border:2px solid #e11d48;background:#fff;color:#be123c;border-radius:999px;padding:7px 12px;font-weight:800;font-family:inherit;cursor:pointer}.filters button.on{background:#e11d48;color:#fff}.top5{max-width:1024px;margin:0 auto;padding:14px 14px 0}.top5 h2{margin:0 0 10px;color:#be123c}.topgrid{display:grid;gap:10px}@media(min-width:760px){.topgrid{grid-template-columns:repeat(5,1fr)}}.topcard{background:linear-gradient(135deg,#fff1f2,#fff7e6);border:2px solid #e11d48;border-radius:14px;padding:12px}.topcard .rank{font-size:1.4rem;font-weight:900;color:#e11d48}.bigdisc{display:inline-block;background:#e11d48;color:#fff;font-weight:900;font-size:1.05rem;border-radius:10px;padding:4px 12px;margin:6px 0}.saveline{font-weight:800;color:#92400e}.region,.spec{display:inline-block;background:#e0f2fe;color:#075985;border-radius:999px;padding:2px 10px;font-weight:800;font-size:.82rem}.spec{background:#ede9fe;color:#5b21b6}.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 14px 10px;background:#fff3d6;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.toolbar{position:sticky;top:0;z-index:30;background:#fff3d6;box-shadow:0 2px 10px rgba(120,72,20,.14);padding:8px 14px 4px}.toolbar .search{margin:0 auto;max-width:1024px}.toolbar .search input{border-color:#e11d48}.toolbar .search button{border-color:#e11d48;color:#be123c;background:#fff}.toolbar .search button.on{background:#e11d48;color:#fff}.filters{display:flex;gap:8px;flex-wrap:wrap;max-width:1024px;margin:8px auto 4px}.filters select,.filters button{border:2px solid #e11d48;background:#fff;color:#be123c;border-radius:999px;padding:7px 12px;font-weight:800;font-family:inherit;cursor:pointer}.filters button.on{background:#e11d48;color:#fff}.top5{max-width:1024px;margin:0 auto;padding:14px 14px 0}.top5 h2{margin:0 0 10px;color:#be123c}.topgrid{display:grid;gap:10px}@media(min-width:760px){.topgrid{grid-template-columns:repeat(5,1fr)}}.topcard{background:linear-gradient(135deg,#fff1f2,#fff7e6);border:2px solid #e11d48;border-radius:14px;padding:12px}.topcard .rank{font-size:1.4rem;font-weight:900;color:#e11d48}.bigdisc{display:inline-block;background:#e11d48;color:#fff;font-weight:900;font-size:1.05rem;border-radius:10px;padding:4px 12px;margin:6px 0}.saveline{font-weight:800;color:#92400e}.priceline{font-size:1.18rem;font-weight:900;color:#be123c;margin:.25rem 0}.region,.spec{display:inline-block;background:#e0f2fe;color:#075985;border-radius:999px;padding:2px 10px;font-weight:800;font-size:.82rem}.spec{background:#ede9fe;color:#5b21b6}.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 14px 10px;background:#fff3d6;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:0 0 auto;border:2px solid #e11d48;background:#fff;color:#be123c;border-radius:999px;padding:8px 14px;font-weight:800;font-family:inherit;font-size:.95rem;white-space:nowrap;cursor:pointer;min-height:40px}
 .tabs button.on{background:#e11d48;color:#fff}
@@ -46,7 +46,7 @@ footer{padding:8px 18px 26px;text-align:center;color:#8a6d4b;font-size:.86rem;li
 <div class="toolbar"><div class="search">
 <input id="q" type="search" placeholder="模糊搜尋（打錯字也可）：星宇、買一送一、PTT、拉拉熊…" aria-label="模糊搜尋優惠，打錯字或只打部分字也可">
 <button id="codeOnly" type="button" aria-pressed="false">只看有優惠碼</button>
-<button id="todayOnly" type="button" aria-pressed="false">今天可用</button><button id="bogoOnly" type="button" aria-pressed="false">買一送一</button><button id="weekendOnly" type="button" aria-pressed="false">週末可用</button><button id="bigFont" type="button" aria-pressed="false">大字模式</button>
+<button id="todayOnly" type="button" aria-pressed="false">今天可用</button><button id="bogoOnly" type="button" aria-pressed="false">買一送一</button><button id="weekendOnly" type="button" aria-pressed="false">週末可用</button><button id="bigFont" type="button" aria-pressed="false">大字模式</button><button id="clearFilters" type="button">清除篩選</button>
 </div><div class="filters">
 <label>排序 <select id="sortSel" aria-label="排序方式"><option value="deadline">期限近→遠</option><option value="discount">折扣大→小</option><option value="newest">最新收集</option></select></label>
 <label>地區 <select id="regionSel" aria-label="地區篩選"><option value="">全部地區</option></select></label>
@@ -157,11 +157,17 @@ document.getElementById('codeOnly').addEventListener('click',e=>{
   codeOnly=!codeOnly;e.currentTarget.classList.toggle('on',codeOnly);
   e.currentTarget.setAttribute('aria-pressed',codeOnly);render();
 });
+document.getElementById('clearFilters').addEventListener('click',()=>{
+  cur='全部';query='';codeOnly=todayOnly=bogoOnly=weekendOnly=false;region='';sortMode='deadline';
+  document.getElementById('q').value='';document.getElementById('regionSel').value='';document.getElementById('sortSel').value='deadline';
+  for(const id of ['codeOnly','todayOnly','bogoOnly','weekendOnly']){const b=document.getElementById(id);b.classList.remove('on');b.setAttribute('aria-pressed','false')}
+  render();
+});
 function discScore(x){const t=(x.discount||'')+' '+(x.saveText||'')+' '+x.title;let m=t.match(/([\d.]+)折/);if(m)return (10-parseFloat(m[1]))*20; m=t.match(/折NT\$([\d,]+)|最高(?:折|省|現折)([\d,]+)|省([\d,]+)元|送([\d,]+)/);if(m)return Math.min(90,parseInt((m[1]||m[2]||m[3]||m[4]).replace(/,/g,''))/200); if(/買一送一|免費/.test(t))return 80; m=t.match(/回饋([\d.]+)%/);if(m)return parseFloat(m[1])*4; return 10}
 function sorted(list){const a=[...list];if(sortMode==='discount')a.sort((x,y)=>discScore(y)-discScore(x)||((x.deadline||'9999')<(y.deadline||'9999')?-1:1));else if(sortMode==='newest')a.sort((x,y)=>x._i-y._i);else a.sort((x,y)=>((x.deadline||'9999-12-31')<(y.deadline||'9999-12-31')?-1:(x.deadline||'')>(y.deadline||'')?1:x._i-y._i));return a}
 function renderTop5(){
   const top=deals.filter(x=>x.cat!=='疑似Bug').sort((a,b)=>(discScore(b)+(a.deadline&&daysLeft(a.deadline)<=3?30:0))-(discScore(a)+(b.deadline&&daysLeft(b.deadline)<=3?30:0))).slice(0,5);
-  document.getElementById('top5').innerHTML='<h2>🔥 今日最殺 Top 5</h2><div class="topgrid">'+top.map((x,i)=>`<article class="topcard"><div class="rank">#${i+1}</div><div class="cat">${esc(x.cat)} · ${esc(x.region||'全台/線上')}</div><h3>${esc(x.title)}</h3>${x.discount?`<div class="bigdisc">${esc(x.discount)}</div>`:''}${x.saveText?`<p class="saveline">約省／門檻：${esc(x.saveText)}</p>`:''}<p class="detail">${x.deadline?'至 '+esc(x.deadline):'期限未明示'}</p>${x.source?`<a href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">來源 ↗</a>`:''}</article>`).join('')+'</div>';
+  document.getElementById('top5').innerHTML='<h2>🔥 今日最殺 Top 5</h2><div class="topgrid">'+top.map((x,i)=>`<article class="topcard"><div class="rank">#${i+1}</div><div class="cat">${esc(x.cat)} · ${esc(x.region||'全台/線上')}</div><h3>${esc(x.title)}</h3>${x.discount?`<div class="bigdisc">${esc(x.discount)}</div>`:''}${x.priceText?`<p class="priceline">${esc(x.priceText)}</p>`:''}${x.saveText?`<p class="saveline">約省／門檻：${esc(x.saveText)}</p>`:''}<p class="detail">${x.deadline?'至 '+esc(x.deadline):'期限未明示'}</p>${x.source?`<a href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">來源 ↗</a>`:''}</article>`).join('')+'</div>';
 }
 function render(){
   renderTop5();
@@ -188,7 +194,7 @@ function render(){
     return `<article class="card${bear?' bear':''}${left!==null&&left<=3?' urgent':''}">
       ${bear?'<div><span class="bearbadge">🧸 拉拉熊</span></div>':''}
       <div class="cat">${esc(x.cat)}${x.merchant?' · '+esc(x.merchant):''}</div><h3>${esc(x.title)}</h3>
-      ${x.discount?`<div><span class="bigdisc">${esc(x.discount)}</span></div>`:''}
+      ${x.discount?`<div><span class="bigdisc">${esc(x.discount)}</span></div>`:''}${x.priceText?`<p class="priceline">${esc(x.priceText)}</p>`:''}
       ${x.saveText?`<p class="saveline">約省／門檻：${esc(x.saveText)}</p>`:''}
       <p><span class="region">📍 ${esc(x.region||'全台/線上')}</span>${x.spec?` <span class="spec">規格：${esc(x.spec)}</span>`:''}</p>
       <p class="detail">${esc(x.detail)}</p>${code}
