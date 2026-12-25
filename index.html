@@ -44,7 +44,7 @@ footer{padding:8px 18px 26px;text-align:center;color:#8a6d4b;font-size:.86rem;li
 <p id="upd">載入中…</p>
 </div></header>
 <div class="toolbar"><div class="search">
-<input id="q" type="search" placeholder="搜尋：星宇、買一送一、PTT、拉拉熊…" aria-label="搜尋優惠">
+<input id="q" type="search" placeholder="模糊搜尋（打錯字也可）：星宇、買一送一、PTT、拉拉熊…" aria-label="模糊搜尋優惠，打錯字或只打部分字也可">
 <button id="codeOnly" type="button" aria-pressed="false">只看有優惠碼</button>
 <button id="todayOnly" type="button" aria-pressed="false">今天可用</button>
 </div><div class="filters">
@@ -54,7 +54,7 @@ footer{padding:8px 18px 26px;text-align:center;color:#8a6d4b;font-size:.86rem;li
 <nav class="tabs" id="tabs" aria-label="優惠分類"></nav></div>
 <section class="top5" id="top5" aria-label="今日最殺Top5"></section>
 <main class="grid" id="grid"></main>
-<footer>每6小時只收集一次，同一份資料同步更新本頁與空間版 · 拉拉熊全部歸在「拉拉熊」分類（不置頂）· 疑似Bug可能被取消/不保證出票 · 可依期限／折扣／最新排序，過期自動不顯示<br>價格、期限與條件以來源頁面為準；標「尚未查證」者下單前請先點來源確認 · 阿芝整理</footer>
+<footer>每6小時只收集一次，同一份資料同步更新本頁與空間版 · 拉拉熊全部歸在「拉拉熊」分類（不置頂）· 疑似Bug可能被取消/不保證出票 · 可依期限／折扣／最新排序，過期自動不顯示 · 搜尋支援模糊比對（部分字／打錯一字也可找）<br>價格、期限與條件以來源頁面為準；標「尚未查證」者下單前請先點來源確認 · 阿芝整理</footer>
 <script>
 const ORDER=['疑似Bug','拉拉熊','機票','住宿','優惠碼','特賣快閃','品牌折扣','信用卡','3C購物','吃喝日常'];
 let deals=[],cur='全部',query='',codeOnly=false,todayOnly=false,sortMode='deadline',region='';
@@ -66,6 +66,71 @@ function daysLeft(deadline){
   return Math.round((a-b)/86400000);
 }
 function hostOf(url){try{return new URL(url).hostname.replace(/^www\./,'')}catch(e){return '來源'}}
+/* fuse-search:start — Fuse.js-style fuzzy search, minimal inline implementation.
+   Chosen over a CDN <script> (which would need a correct SRI hash and an
+   external request that can fail/be blocked): the dataset is only a few
+   hundred deals, and this keeps search working offline with no dependency.
+   Matching: exact substring > subsequence (partial word, e.g. 拉熊→拉拉熊)
+   > edit-distance typo tolerance (打錯一字, e.g. 拉拉雄→拉拉熊, 星于→星宇).
+   It only widens which deals match; category/region/today/code filters and
+   the chosen sort order still apply exactly as before. Typo matching is a
+   fallback pass: it only kicks in when exact/partial matching finds nothing
+   in the current filter, so a correctly typed query stays precise. */
+const normSearch=s=>String(s??'').normalize('NFKC').toLowerCase()
+  .replace(/[\s\-_·・,，。:：;；/\\|()（）【】\[\]「」『』"'’‘!！?？~～+＋*＊#＃@＠]/g,'');
+function editDist(a,b,limit){
+  if(Math.abs(a.length-b.length)>limit)return limit+1;
+  let prev=Array.from({length:b.length+1},(_,j)=>j);
+  for(let i=1;i<=a.length;i++){
+    const cur=[i];let rowMin=i;
+    for(let j=1;j<=b.length;j++){
+      cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+      if(cur[j]<rowMin)rowMin=cur[j];
+    }
+    if(rowMin>limit)return limit+1;
+    prev=cur;
+  }
+  return prev[b.length];
+}
+function tokenScore(q,t,shortOk,allowTypo){
+  if(!q||!t)return 0;
+  if(t.includes(q))return 100;
+  if(q.length<2)return 0;
+  // Subsequence: query chars in order with a small gap (partial word).
+  // Two-char queries skip long detail text here too (noise control).
+  if(q.length===2&&!shortOk)return 0;
+  let ti=0,first=-1,last=-1;
+  for(let qi=0;qi<q.length;qi++){
+    const at=t.indexOf(q[qi],ti);
+    if(at<0){first=-1;break}
+    if(first<0)first=at;
+    last=at;ti=at+1;
+  }
+  if(first>=0&&(last-first+1)<=q.length+2)return 70-((last-first+1)-q.length)*5;
+  // Typo tolerance: closest same-length-ish window within edit distance.
+  // Two-char queries only typo-match short fields (title/merchant/cat/code/
+  // region), not long detail text, to avoid flooding results with noise.
+  if(!allowTypo)return 0;
+  const maxD=q.length<=4?1:2;
+  let best=0;
+  for(const len of [q.length,q.length-1,q.length+1]){
+    if(len<1||len>t.length)continue;
+    for(let i=0;i+len<=t.length;i++){
+      const d=editDist(q,t.slice(i,i+len),maxD);
+      if(d<=maxD)best=Math.max(best,80-d*15-Math.abs(len-q.length)*5);
+    }
+  }
+  return best;
+}
+function fuseMatch(x,rawQuery,allowTypo=true){
+  const tokens=String(rawQuery||'').split(/\s+/).map(normSearch).filter(Boolean);
+  if(!tokens.length)return true;
+  const fields=[[x.title,1],[x.merchant,1],[x.cat,1],[x.code,1],[x.region,1],
+    [x.discount,0],[x.spec,0],[x.detail,0]]
+    .map(([v,shortOk])=>[normSearch(v),!!shortOk]);
+  return tokens.every(q=>fields.some(([t,shortOk])=>tokenScore(q,t,shortOk,allowTypo)>0));
+}
+/* fuse-search:end */
 fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   deals=(d.deals||[]).map((x,i)=>({...x,_i:i})).filter(x=>!x.deadline||daysLeft(x.deadline)>=0);
   const regs=[...new Set(deals.map(x=>x.region||'全台/線上'))];
@@ -102,10 +167,11 @@ function render(){
     return `<button type="button" class="${c===cur?'on':''}" aria-pressed="${c===cur}" data-cat="${esc(c)}">${esc(c)}<span class="n">${n}</span></button>`;
   }).join('');
   document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{cur=b.dataset.cat;render()});
-  const list=sorted(deals.filter(x=>
+  const base=deals.filter(x=>
     (cur==='全部'||x.cat===cur)&&(!codeOnly||x.code)&&(!region||(x.region||'全台/線上')===region)&&
-    (!todayOnly||!x.deadline||daysLeft(x.deadline)>=0)&&
-    (!query||(x.title+' '+x.detail+' '+(x.code||'')+' '+x.cat+' '+(x.merchant||'')+' '+(x.region||'')).toLowerCase().includes(query))));
+    (!todayOnly||!x.deadline||daysLeft(x.deadline)>=0));
+  const allowTypo=!!query&&!base.some(x=>fuseMatch(x,query,false));
+  const list=sorted(base.filter(x=>fuseMatch(x,query,allowTypo)));
   document.getElementById('grid').innerHTML=list.map(x=>{
     const bear=isBear(x),left=x.deadline?daysLeft(x.deadline):null;
     const dl=left===null?'<span class="dl none">期限未明示・以來源為準</span>'
