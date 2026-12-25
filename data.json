@@ -3,20 +3,6 @@
  "deals": [
   {
    "cat": "機票",
-   "title": "星宇菲律賓航線輸入JX2026PDOT每位折NT$1,000",
-   "detail": "台北往返馬尼拉、宿霧、克拉克經濟艙，限量400份，購票與出發皆至2026/12/31；第三方整理引述星宇官網，尚未直接官網查證。",
-   "code": "JX2026PDOT",
-   "deadline": "2026-12-31",
-   "source": "https://heywakeup.com.tw/starlux-airlines/",
-   "discount": "折NT$1,000",
-   "merchant": "星宇航空",
-   "confidence": "unverified",
-   "region": "台灣出發／菲律賓",
-   "saveText": "每位折NT$1,000，限量400份",
-   "spec": ""
-  },
-  {
-   "cat": "機票",
    "title": "長榮桃園－愛媛松山官方LINE領碼折NT$1,000",
    "detail": "至2026/12/31透過長榮官方LINE領取限量折扣碼，購買桃園往返愛媛松山機票折NT$1,000；新聞報導，尚未官網查證。",
    "code": "",
@@ -210,34 +196,6 @@
    "confidence": "unverified",
    "region": "台灣",
    "saveText": "累積滿10,000最高1,200點，12/28登錄",
-   "spec": ""
-  },
-  {
-   "cat": "優惠碼",
-   "title": "蝦皮商城玉山卡友碼ESUNAP2612滿3,000折220",
-   "detail": "刷玉山信用卡於蝦皮商城單筆滿NT$3,000輸入ESUNAP2612折NT$220，限200名、至2026/12/31；同檔另有國泰、中信、星展滿3,000折220碼，名額以結帳頁為準。",
-   "code": "ESUNAP2612",
-   "deadline": "2026-12-31",
-   "source": "https://pokem.tw/2026-double12-creditcard-guide/",
-   "discount": "折NT$220",
-   "merchant": "蝦皮商城／玉山銀行",
-   "confidence": "unverified",
-   "region": "台灣",
-   "saveText": "滿NT$3,000折NT$220，限量",
-   "spec": ""
-  },
-  {
-   "cat": "優惠碼",
-   "title": "中信卡PChome 24h滿2,000折100碼CTBC1212SSR",
-   "detail": "2026/12/1–12/31刷中信卡於PChome 24h單筆滿NT$2,000輸入CTBC1212SSR現折NT$100，限量1,000份；整理指出官網圖片另寫CTBC1212SR，無效時可改試，以結帳頁為準。",
-   "code": "CTBC1212SSR",
-   "deadline": "2026-12-31",
-   "source": "https://pokem.tw/ctbc-2026-december-promo-roundup/",
-   "discount": "折NT$100",
-   "merchant": "PChome 24h／中國信託",
-   "confidence": "unverified",
-   "region": "台灣",
-   "saveText": "滿NT$2,000折NT$100，限1,000份",
    "spec": ""
   },
   {
