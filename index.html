@@ -135,7 +135,7 @@ fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   deals=(d.deals||[]).map((x,i)=>({...x,_i:i})).filter(x=>!x.deadline||daysLeft(x.deadline)>=0);
   const regs=[...new Set(deals.map(x=>x.region||'全台/線上'))];
   document.getElementById('regionSel').innerHTML='<option value="">全部地區</option>'+regs.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('');
-  const bearN=deals.filter(isBear).length;
+  const bearN=deals.filter(x=>x.cat==='拉拉熊').length;
   document.getElementById('upd').textContent=
     '最後收集：'+d.updated_at+'（台灣時間）'+(d.reviewed_at?' · 整理修正：'+d.reviewed_at:'')+
     ' · 共'+deals.length+'檔 · 拉拉熊專屬分類'+bearN+'檔';
