@@ -46,7 +46,7 @@ footer{padding:8px 18px 26px;text-align:center;color:#8a6d4b;font-size:.86rem;li
 <div class="toolbar"><div class="search">
 <input id="q" type="search" placeholder="模糊搜尋（打錯字也可）：星宇、買一送一、PTT、拉拉熊…" aria-label="模糊搜尋優惠，打錯字或只打部分字也可">
 <button id="codeOnly" type="button" aria-pressed="false">只看有優惠碼</button>
-<button id="todayOnly" type="button" aria-pressed="false">今天可用</button><button id="bogoOnly" type="button" aria-pressed="false">買一送一</button><button id="weekendOnly" type="button" aria-pressed="false">週末可用</button><button id="bigFont" type="button" aria-pressed="false">大字模式</button><button id="clearFilters" type="button">清除篩選</button>
+<button id="todayOnly" type="button" aria-pressed="false">今天可用</button><button id="bogoOnly" type="button" aria-pressed="false">買一送一</button><button id="weekendOnly" type="button" aria-pressed="false">週末可用</button><button id="soonOnly" type="button" aria-pressed="false">⏰3天內截止</button><button id="bigFont" type="button" aria-pressed="false">大字模式</button><button id="clearFilters" type="button">清除篩選</button>
 </div><div class="filters">
 <label>排序 <select id="sortSel" aria-label="排序方式"><option value="deadline">期限近→遠</option><option value="discount">折扣大→小</option><option value="newest">最新收集</option></select></label>
 <label>地區 <select id="regionSel" aria-label="地區篩選"><option value="">全部地區</option></select></label>
@@ -57,7 +57,7 @@ footer{padding:8px 18px 26px;text-align:center;color:#8a6d4b;font-size:.86rem;li
 <footer>每6小時只收集一次，同一份資料同步更新本頁與空間版 · 拉拉熊全部歸在「拉拉熊」分類（不置頂）· 疑似Bug可能被取消/不保證出票 · 可依期限／折扣／最新排序，過期自動不顯示 · 搜尋支援模糊比對（部分字／打錯一字也可找）<br>價格、期限與條件以來源頁面為準；標「尚未查證」者下單前請先點來源確認 · 阿芝整理</footer>
 <script>
 const ORDER=['疑似Bug','拉拉熊','機票','住宿','優惠碼','特賣快閃','品牌折扣','信用卡','3C購物','吃喝日常'];
-let deals=[],cur='全部',query='',codeOnly=false,todayOnly=false,bogoOnly=false,weekendOnly=false,sortMode='deadline',region='';
+let deals=[],cur='全部',query='',codeOnly=false,todayOnly=false,bogoOnly=false,weekendOnly=false,soonOnly=false,sortMode='deadline',region='';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isBear=x=>x.cat==='拉拉熊'||/拉拉熊|リラックマ|rilakkuma/i.test(x.title+x.detail);
 function taipeiToday(){return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'})}
@@ -149,6 +149,7 @@ document.getElementById('todayOnly').addEventListener('click',e=>{
 document.getElementById('bogoOnly').addEventListener('click',e=>{bogoOnly=!bogoOnly;e.currentTarget.classList.toggle('on',bogoOnly);e.currentTarget.setAttribute('aria-pressed',bogoOnly);render()});
 function weekendOffset(){const dow=new Date(taipeiToday()+'T00:00:00Z').getUTCDay();return (dow===0||dow===6)?0:6-dow}
 document.getElementById('weekendOnly').addEventListener('click',e=>{weekendOnly=!weekendOnly;e.currentTarget.classList.toggle('on',weekendOnly);e.currentTarget.setAttribute('aria-pressed',weekendOnly);render()});
+document.getElementById('soonOnly').addEventListener('click',e=>{soonOnly=!soonOnly;e.currentTarget.classList.toggle('on',soonOnly);e.currentTarget.setAttribute('aria-pressed',soonOnly);render()});
 document.getElementById('bigFont').addEventListener('click',e=>{const on=document.documentElement.style.fontSize!=='20px';document.documentElement.style.fontSize=on?'20px':'';e.currentTarget.classList.toggle('on',on);e.currentTarget.setAttribute('aria-pressed',on);try{localStorage.setItem('deals-bigfont',on?'1':'')}catch(_){}});
 try{if(localStorage.getItem('deals-bigfont')){document.documentElement.style.fontSize='20px';const b=document.getElementById('bigFont');b.classList.add('on');b.setAttribute('aria-pressed','true')}}catch(_){}
 document.getElementById('sortSel').addEventListener('change',e=>{sortMode=e.target.value;render()});
@@ -158,9 +159,9 @@ document.getElementById('codeOnly').addEventListener('click',e=>{
   e.currentTarget.setAttribute('aria-pressed',codeOnly);render();
 });
 document.getElementById('clearFilters').addEventListener('click',()=>{
-  cur='全部';query='';codeOnly=todayOnly=bogoOnly=weekendOnly=false;region='';sortMode='deadline';
+  cur='全部';query='';codeOnly=todayOnly=bogoOnly=weekendOnly=soonOnly=false;region='';sortMode='deadline';
   document.getElementById('q').value='';document.getElementById('regionSel').value='';document.getElementById('sortSel').value='deadline';
-  for(const id of ['codeOnly','todayOnly','bogoOnly','weekendOnly']){const b=document.getElementById(id);b.classList.remove('on');b.setAttribute('aria-pressed','false')}
+  for(const id of ['codeOnly','todayOnly','bogoOnly','weekendOnly','soonOnly']){const b=document.getElementById(id);b.classList.remove('on');b.setAttribute('aria-pressed','false')}
   render();
 });
 function discScore(x){const t=(x.discount||'')+' '+(x.saveText||'')+' '+x.title;let m=t.match(/([\d.]+)折/);if(m)return (10-parseFloat(m[1]))*20; m=t.match(/折NT\$([\d,]+)|最高(?:折|省|現折)([\d,]+)|省([\d,]+)元|送([\d,]+)/);if(m)return Math.min(90,parseInt((m[1]||m[2]||m[3]||m[4]).replace(/,/g,''))/200); if(/買一送一|免費/.test(t))return 80; m=t.match(/回饋([\d.]+)%/);if(m)return parseFloat(m[1])*4; return 10}
@@ -180,7 +181,7 @@ function render(){
   document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{cur=b.dataset.cat;render()});
   const base=deals.filter(x=>
     (cur==='全部'||x.cat===cur)&&(!codeOnly||x.code)&&(!region||(x.region||'全台/線上')===region)&&
-    (!todayOnly||!x.deadline||daysLeft(x.deadline)>=0)&&(!bogoOnly||/買一送一|買大送大/.test((x.discount||'')+x.title+x.detail))&&(!weekendOnly||!x.deadline||daysLeft(x.deadline)>=weekendOffset()));
+    (!todayOnly||!x.deadline||daysLeft(x.deadline)>=0)&&(!bogoOnly||/買一送一|買大送大/.test((x.discount||'')+x.title+x.detail))&&(!weekendOnly||!x.deadline||daysLeft(x.deadline)>=weekendOffset())&&(!soonOnly||(x.deadline&&daysLeft(x.deadline)>=0&&daysLeft(x.deadline)<=3)));
   const allowTypo=!!query&&!base.some(x=>fuseMatch(x,query,false));
   const list=sorted(base.filter(x=>fuseMatch(x,query,allowTypo)));
   document.getElementById('count').textContent='目前顯示 '+list.length+' 檔'+(cur!=='全部'?'（'+cur+'）':'');
