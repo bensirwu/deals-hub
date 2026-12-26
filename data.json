@@ -1792,19 +1792,6 @@
   },
   {
    "cat": "特賣快閃",
-   "title": "桃園龍潭Lee牛仔快閃出清12/24-1/10：服飾590元起、NB鞋990起",
-   "detail": "渴望園區體育館（龍潭渴望路428號）10:30-21:00，Lee牛仔褲5折、New Balance鞋990起任2雙折500、奇威2.5折起再69折，現場為準。",
-   "source": "https://www.aloo.com.tw/event/346/",
-   "deadline": "2027-01-10",
-   "discount": "590元起",
-   "merchant": "亞路行動百貨",
-   "confidence": "unverified",
-   "region": "桃園",
-   "saveText": "NB任2雙折500",
-   "spec": ""
-  },
-  {
-   "cat": "特賣快閃",
    "title": "Champion台北忠孝329特賣12/23-1/24：帽T/長褲500元起",
    "detail": "忠孝東路四段329號（國父紀念館站旁），長褲/薄長T/帽款均一500、連帽T/外套/包款700、HANES襪內褲100。",
    "source": "https://info.talk.tw/taiwan-sale/",
@@ -1840,19 +1827,6 @@
    "confidence": "unverified",
    "region": "日本名古屋/九州",
    "saveText": "1/1起最高70%OFF",
-   "spec": ""
-  },
-  {
-   "cat": "品牌折扣",
-   "title": "PARCO大特賣12/28-2027/1/11：名古屋PARCO/福岡PARCO參加",
-   "detail": "パルコグランバザール12/28-1/11，名古屋PARCO、福岡PARCO等參加，品牌折扣依各店公告（拉拉熊專門店在名古屋PARCO東館）。",
-   "source": "https://stylemargin.com/news/154579",
-   "deadline": "2027-01-11",
-   "discount": "全館特賣",
-   "merchant": "PARCO",
-   "confidence": "unverified",
-   "region": "日本名古屋/九州",
-   "saveText": "12/28起",
    "spec": ""
   },
   {
@@ -2599,36 +2573,6 @@
    "confidence": "confirmed",
    "region": "台灣出發",
    "saveText": "兒童票5折",
-   "spec": "",
-   "priceText": ""
-  },
-  {
-   "cat": "機票",
-   "title": "星宇玉山卡雪梨/奧克蘭折NT$3,000",
-   "detail": "限玉山星宇聯名卡付款、單人成人來回，限量1,000份，不可與聯名卡9/95折併用",
-   "code": "Z26WSDAK3000",
-   "deadline": "2026-12-31",
-   "source": "https://www.skyscanner.com.tw/flights/advice/flight-deals-for-taiwan-departures",
-   "discount": "折NT$3,000",
-   "merchant": "星宇航空／玉山卡",
-   "confidence": "confirmed",
-   "region": "台灣出發",
-   "saveText": "折NT$3,000",
-   "spec": "",
-   "priceText": ""
-  },
-  {
-   "cat": "機票",
-   "title": "星宇菲律賓線折NT$1,000",
-   "detail": "台北往返馬尼拉/宿霧/克拉克經濟艙，限量400份",
-   "code": "JX2026PDOT",
-   "deadline": "2026-12-31",
-   "source": "https://www.skyscanner.com.tw/flights/advice/flight-deals-for-taiwan-departures",
-   "discount": "折NT$1,000",
-   "merchant": "星宇航空",
-   "confidence": "confirmed",
-   "region": "台北",
-   "saveText": "折NT$1,000",
    "spec": "",
    "priceText": ""
   },
