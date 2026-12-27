@@ -36,28 +36,28 @@ h1{margin:0;font-size:1.65rem;line-height:1.25;letter-spacing:.02em}
 .unv{color:#92400e;background:#fde68a;border-radius:999px;padding:2px 10px;font-weight:800}
 .meta a{color:#be123c;font-weight:800;text-underline-offset:3px}
 .empty{grid-column:1/-1;text-align:center;color:#8a6d4b;padding:36px 0;font-weight:700}
-footer{padding:8px 18px 26px;text-align:center;color:#8a6d4b;font-size:.86rem;line-height:1.7}
+.headrow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}#bigFont{flex:0 0 auto;border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:7px 14px;font-weight:800;font-family:inherit;cursor:pointer}#bigFont.on{background:#fff;color:#be123c}details.rules{max-width:1024px;margin:8px auto 0;padding:0 14px;color:#5b4632;font-size:.9rem}details.rules summary{cursor:pointer;font-weight:800;color:#92400e}.copycode{border:2px solid #e11d48;background:#fff;color:#be123c;border-radius:999px;padding:6px 14px;font-weight:800;font-family:inherit;cursor:pointer;margin-left:8px}footer{padding:8px 18px 26px;text-align:center;color:#8a6d4b;font-size:.86rem;line-height:1.7}
 </style></head>
 <body>
 <header><div class="wrap">
-<h1>🏷️ 便宜訊息整理站</h1>
+<div class="headrow"><h1>🏷️ 便宜訊息整理站</h1><button id="bigFont" type="button" aria-pressed="false">大字模式</button></div>
 <p id="upd">載入中…</p>
 </div></header>
 <div class="toolbar"><div class="search">
 <input id="q" type="search" placeholder="模糊搜尋（打錯字也可）：星宇、買一送一、PTT、拉拉熊…" aria-label="模糊搜尋優惠，打錯字或只打部分字也可">
 <button id="codeOnly" type="button" aria-pressed="false">只看有優惠碼</button>
-<button id="todayOnly" type="button" aria-pressed="false">今天可用</button><button id="bogoOnly" type="button" aria-pressed="false">買一送一</button><button id="weekendOnly" type="button" aria-pressed="false">週末可用</button><button id="tonightOnly" type="button" aria-pressed="false">🔥今明截止</button><button id="soonOnly" type="button" aria-pressed="false">⏰3天內截止</button><button id="confirmedOnly" type="button" aria-pressed="false">✅只看官方確認</button><button id="bigFont" type="button" aria-pressed="false">大字模式</button><button id="newYearOnly" type="button" aria-pressed="false">🎆跨年可用</button><button id="favOnly" type="button" aria-pressed="false">⭐只看收藏</button><button id="clearFilters" type="button">清除篩選</button>
+<button id="todayOnly" type="button" aria-pressed="false">今天可用</button><button id="bogoOnly" type="button" aria-pressed="false">買一送一</button><button id="weekendOnly" type="button" aria-pressed="false">週末可用</button><button id="tonightOnly" type="button" aria-pressed="false">🔥今明截止</button><button id="soonOnly" type="button" aria-pressed="false">⏰3天內截止</button><button id="confirmedOnly" type="button" aria-pressed="false">✅只看官方確認</button><button id="newYearOnly" type="button" aria-pressed="false">🎉連假／節慶可用</button><button id="favOnly" type="button" aria-pressed="false">⭐只看收藏</button><button id="clearFilters" type="button" style="display:none">清除篩選</button>
 </div><div class="filters">
 <label>排序 <select id="sortSel" aria-label="排序方式"><option value="deadline">期限近→遠</option><option value="discount">折扣大→小</option><option value="newest">最新收集</option><option value="price">價格低→高</option></select></label>
 <label>地區 <select id="regionSel" aria-label="地區篩選"><option value="">全部地區</option></select></label>
 </div>
 <nav class="tabs" id="tabs" aria-label="優惠分類"></nav></div>
 <section class="top5" id="top5" aria-label="今日最殺Top5"></section>
-<p id="count" style="max-width:1024px;margin:10px auto 0;padding:0 14px;font-weight:800;color:#92400e" aria-live="polite"></p><main class="grid" id="grid"></main>
-<footer>每6小時只收集一次，同一份資料同步更新本頁與空間版 · 拉拉熊全部歸在「拉拉熊」分類（不置頂）· 疑似Bug可能被取消/不保證出票 · 可依期限／折扣／最新排序，過期自動不顯示 · 搜尋支援模糊比對（部分字／打錯一字也可找）<br>價格、期限與條件以來源頁面為準；標「尚未查證」者下單前請先點來源確認 · 阿芝整理</footer>
+<p id="count" style="max-width:1024px;margin:10px auto 0;padding:0 14px;font-weight:800;color:#92400e" aria-live="polite"></p><details class="rules"><summary>ℹ️ 使用說明與免責提醒</summary><p>每6小時只收集一次，同一份資料同步更新本頁與空間版。拉拉熊全部歸在「拉拉熊」分類（不置頂）。疑似Bug可能被取消／不保證出票，出票確認前勿訂不可退住宿。可依期限／折扣／最新／價格排序，過期自動不顯示。搜尋支援模糊比對（部分字／打錯一字也可找）。價格、期限與條件以來源頁面為準；標「尚未查證」者下單前請先點來源確認；「✅官方確認」為官方來源。🎉連假／節慶可用篩選含跨年、元旦、連假、節慶相關優惠。</p></details><main class="grid" id="grid"></main>
+<footer>價格、期限與條件以來源頁面為準 · 阿芝整理</footer>
 <script>
 const ORDER=['疑似Bug','拉拉熊','機票','住宿','優惠碼','特賣快閃','品牌折扣','信用卡','3C購物','吃喝日常'];
-let deals=[],cur='全部',query='',codeOnly=false,todayOnly=false,bogoOnly=false,weekendOnly=false,soonOnly=false,tonightOnly=false,confirmedOnly=false,favOnly=false,newYearOnly=false,sortMode='deadline',region='';
+let deals=[],updatedAt='',cur='全部',query='',codeOnly=false,todayOnly=false,bogoOnly=false,weekendOnly=false,soonOnly=false,tonightOnly=false,confirmedOnly=false,favOnly=false,newYearOnly=false,sortMode='deadline',region='';
 let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem('deals-favs')||'[]'))}catch(_){}
 const favKey=x=>x.cat+'|'+x.title;
 const saveFavs=()=>{try{localStorage.setItem('deals-favs',JSON.stringify([...favs]))}catch(_){}};
@@ -139,9 +139,8 @@ fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   const regs=[...new Set(deals.map(x=>x.region||'全台/線上'))];
   document.getElementById('regionSel').innerHTML='<option value="">全部地區</option>'+regs.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('');
   const bearN=deals.filter(x=>x.cat==='拉拉熊').length;
-  document.getElementById('upd').textContent=
-    '最後收集：'+d.updated_at+'（台灣時間）'+(d.reviewed_at?' · 整理修正：'+d.reviewed_at:'')+
-    ' · 共'+deals.length+'檔 · 拉拉熊專屬分類'+bearN+'檔';
+  updatedAt=d.updated_at||'';
+  document.getElementById('upd').textContent='每6小時更新（最後更新：'+String(updatedAt).slice(-5)+'）｜目前顯示 '+deals.length+' 筆有效優惠';
   render();
 }).catch(()=>{document.getElementById('upd').textContent='資料載入失敗，請重新整理再試。'});
 document.getElementById('q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render()});
@@ -189,16 +188,19 @@ function render(){
   document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{cur=b.dataset.cat;render()});
   const base=deals.filter(x=>
     (cur==='全部'||x.cat===cur)&&(!codeOnly||x.code)&&(!region||(x.region||'全台/線上')===region)&&
-    (!todayOnly||!x.deadline||daysLeft(x.deadline)>=0)&&(!bogoOnly||/買一送一|買大送大/.test((x.discount||'')+x.title+x.detail))&&(!weekendOnly||!x.deadline||daysLeft(x.deadline)>=weekendOffset())&&(!soonOnly||(x.deadline&&daysLeft(x.deadline)>=0&&daysLeft(x.deadline)<=3))&&(!tonightOnly||(x.deadline&&daysLeft(x.deadline)>=0&&daysLeft(x.deadline)<=1))&&(!confirmedOnly||x.confidence==='confirmed')&&(!favOnly||favs.has(favKey(x)))&&(!newYearOnly||/跨年|元旦|12\/31|1\/1/.test(x.title+(x.detail||''))||(x.deadline>='2026-12-31'&&x.deadline<='2027-01-01')));
+    (!todayOnly||!x.deadline||daysLeft(x.deadline)>=0)&&(!bogoOnly||/買一送一|買大送大/.test((x.discount||'')+x.title+x.detail))&&(!weekendOnly||!x.deadline||daysLeft(x.deadline)>=weekendOffset())&&(!soonOnly||(x.deadline&&daysLeft(x.deadline)>=0&&daysLeft(x.deadline)<=3))&&(!tonightOnly||(x.deadline&&daysLeft(x.deadline)>=0&&daysLeft(x.deadline)<=1))&&(!confirmedOnly||x.confidence==='confirmed')&&(!favOnly||favs.has(favKey(x)))&&(!newYearOnly||/跨年|元旦|連假|節慶|春節|過年|清明|端午|中秋|雙十|12\/31|1\/1/.test(x.title+(x.detail||''))||(x.deadline>='2026-12-31'&&x.deadline<='2027-01-04')));
   const allowTypo=!!query&&!base.some(x=>fuseMatch(x,query,false));
   const list=sorted(base.filter(x=>fuseMatch(x,query,allowTypo)));
-  document.getElementById('count').textContent='目前顯示 '+list.length+' 檔'+(cur!=='全部'?'（'+cur+'）':'');
+  document.getElementById('count').textContent='目前顯示 '+list.length+' 筆有效優惠'+(cur!=='全部'?'（'+cur+'）':'');
+  if(updatedAt)document.getElementById('upd').textContent='每6小時更新（最後更新：'+String(updatedAt).slice(-5)+'）｜目前顯示 '+list.length+' 筆有效優惠';
+  const anyFilter=cur!=='全部'||query||codeOnly||todayOnly||bogoOnly||weekendOnly||soonOnly||tonightOnly||confirmedOnly||favOnly||newYearOnly||region||sortMode!=='deadline';
+  document.getElementById('clearFilters').style.display=anyFilter?'':'none';
   document.getElementById('grid').innerHTML=list.map(x=>{
     const bear=isBear(x),left=x.deadline?daysLeft(x.deadline):null;
     const dl=left===null?'<span class="dl none">期限未明示・以來源為準</span>'
       :`<span class="dl${left<=3?' hot':''}">${left===0?'今天截止！':left===1?'明天截止':'剩 '+left+' 天'}（至 ${esc(x.deadline)}）</span>`;
     const unv=x.confidence==='confirmed'?'<span class="unv" style="background:#dcfce7;color:#166534">✅官方確認</span>':(/尚未查證|小道消息/.test(x.detail)?'<span class="unv">尚未查證</span>':'');
-    const code=x.code?`<p>優惠碼 <span class="code" role="button" tabindex="0" data-code="${esc(x.code)}">${esc(x.code)}（點我複製）</span></p>`:'';
+    const code=x.code?`<p><button type="button" class="copycode" data-code="${esc(x.code)}">📋 複製：${esc(x.code)}</button>${x.source?` <a href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">前往來源 ↗</a>`:''}</p>`:'';
     const src=x.source?`<a href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">來源：${esc(hostOf(x.source))} ↗</a>`:'<span>來源：尚未查證</span>';
     return `<article class="card${bear?' bear':''}${left!==null&&left<=3?' urgent':''}">
       ${bear?'<div><span class="bearbadge">🧸 拉拉熊</span></div>':''}
@@ -208,14 +210,11 @@ function render(){
       <p><span class="region">📍 ${esc(x.region||'全台/線上')}</span>${x.spec?` <span class="spec">規格：${esc(x.spec)}</span>`:''}</p>
       <p class="detail">${esc(x.detail)}</p>${code}
       <div class="meta">${dl}${unv}${src}<button type="button" class="favbtn" data-fav="${esc(favKey(x))}" aria-pressed="${favs.has(favKey(x))}" style="border:2px solid #f59e0b;background:${favs.has(favKey(x))?'#f59e0b':'#fff'};color:${favs.has(favKey(x))?'#fff':'#92400e'};border-radius:999px;padding:2px 12px;font-weight:800;cursor:pointer;font-family:inherit">${favs.has(favKey(x))?'⭐已收藏':'☆收藏'}</button><button type="button" class="sharebtn" data-share="${esc(x.title+'｜'+(x.priceText||x.discount||'')+'｜期限：'+(x.deadline||'未明示')+'｜來源：'+(x.source||'尚未查證'))}" style="border:2px solid #0ea5e9;background:#fff;color:#0369a1;border-radius:999px;padding:2px 12px;font-weight:800;cursor:pointer;font-family:inherit">📋複製分享</button></div></article>`;
-  }).join('')||'<p class="empty">這個分類／搜尋條件目前沒有優惠，換個關鍵字看看。</p>';
-  document.querySelectorAll('.code').forEach(el=>{
-    const copy=()=>{navigator.clipboard&&navigator.clipboard.writeText(el.dataset.code);
-      el.textContent='已複製 '+el.dataset.code;};
-    el.onclick=copy;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();copy()}};
-  });
+  }).join('')||(deals.length?'<p class="empty">找不到符合條件的優惠。<br><button type="button" id="resetFilters" style="margin-top:10px;border:2px solid #e11d48;background:#fff;color:#be123c;border-radius:999px;padding:8px 18px;font-weight:800;font-family:inherit;cursor:pointer">一鍵重置篩選</button></p>':'<p class="empty">載入中…</p>');
+  document.querySelectorAll('.copycode').forEach(el=>{el.onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText(el.dataset.code);el.textContent='✅ 已複製';setTimeout(()=>el.textContent='📋 複製：'+el.dataset.code,1500)}});
   document.querySelectorAll('.favbtn').forEach(el=>{el.onclick=()=>{const k=el.dataset.fav;favs.has(k)?favs.delete(k):favs.add(k);saveFavs();render()}});
   document.querySelectorAll('.sharebtn').forEach(el=>{el.onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText(el.dataset.share);el.textContent='✅已複製';setTimeout(()=>el.textContent='📋複製分享',1500)}});
+  const rf=document.getElementById('resetFilters');if(rf)rf.onclick=()=>document.getElementById('clearFilters').click();
   const fb=document.getElementById('favOnly');fb.textContent='⭐只看收藏'+(favs.size?'（'+favs.size+'）':'');
 }
 </script></body></html>
