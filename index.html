@@ -48,7 +48,7 @@ footer{padding:8px 18px 26px;text-align:center;color:#8a6d4b;font-size:.86rem;li
 <button id="codeOnly" type="button" aria-pressed="false">只看有優惠碼</button>
 <button id="todayOnly" type="button" aria-pressed="false">今天可用</button><button id="bogoOnly" type="button" aria-pressed="false">買一送一</button><button id="weekendOnly" type="button" aria-pressed="false">週末可用</button><button id="tonightOnly" type="button" aria-pressed="false">🔥今明截止</button><button id="soonOnly" type="button" aria-pressed="false">⏰3天內截止</button><button id="confirmedOnly" type="button" aria-pressed="false">✅只看官方確認</button><button id="bigFont" type="button" aria-pressed="false">大字模式</button><button id="favOnly" type="button" aria-pressed="false">⭐只看收藏</button><button id="clearFilters" type="button">清除篩選</button>
 </div><div class="filters">
-<label>排序 <select id="sortSel" aria-label="排序方式"><option value="deadline">期限近→遠</option><option value="discount">折扣大→小</option><option value="newest">最新收集</option></select></label>
+<label>排序 <select id="sortSel" aria-label="排序方式"><option value="deadline">期限近→遠</option><option value="discount">折扣大→小</option><option value="newest">最新收集</option><option value="price">價格低→高</option></select></label>
 <label>地區 <select id="regionSel" aria-label="地區篩選"><option value="">全部地區</option></select></label>
 </div>
 <nav class="tabs" id="tabs" aria-label="優惠分類"></nav></div>
@@ -171,7 +171,8 @@ document.getElementById('clearFilters').addEventListener('click',()=>{
   render();
 });
 function discScore(x){const t=(x.discount||'')+' '+(x.saveText||'')+' '+x.title;let m=t.match(/([\d.]+)折/);if(m)return (10-parseFloat(m[1]))*20; m=t.match(/折NT\$([\d,]+)|最高(?:折|省|現折)([\d,]+)|省([\d,]+)元|送([\d,]+)/);if(m)return Math.min(90,parseInt((m[1]||m[2]||m[3]||m[4]).replace(/,/g,''))/200); if(/買一送一|免費/.test(t))return 80; m=t.match(/回饋([\d.]+)%/);if(m)return parseFloat(m[1])*4; return 10}
-function sorted(list){const a=[...list];if(sortMode==='discount')a.sort((x,y)=>discScore(y)-discScore(x)||((x.deadline||'9999')<(y.deadline||'9999')?-1:1));else if(sortMode==='newest')a.sort((x,y)=>x._i-y._i);else a.sort((x,y)=>((x.deadline||'9999-12-31')<(y.deadline||'9999-12-31')?-1:(x.deadline||'')>(y.deadline||'')?1:x._i-y._i));return a}
+function priceNum(x){const m=String(x.priceText||'').replace(/,/g,'').match(/\d+(\.\d+)?/);return m?parseFloat(m[0]):Infinity}
+function sorted(list){const a=[...list];if(sortMode==='price')a.sort((x,y)=>priceNum(x)-priceNum(y)||x._i-y._i);else if(sortMode==='discount')a.sort((x,y)=>discScore(y)-discScore(x)||((x.deadline||'9999')<(y.deadline||'9999')?-1:1));else if(sortMode==='newest')a.sort((x,y)=>x._i-y._i);else a.sort((x,y)=>((x.deadline||'9999-12-31')<(y.deadline||'9999-12-31')?-1:(x.deadline||'')>(y.deadline||'')?1:x._i-y._i));return a}
 function renderTop5(){
   const top=deals.filter(x=>x.cat!=='疑似Bug').sort((a,b)=>(discScore(b)+(a.deadline&&daysLeft(a.deadline)<=3?30:0))-(discScore(a)+(b.deadline&&daysLeft(b.deadline)<=3?30:0))).slice(0,5);
   document.getElementById('top5').innerHTML='<h2>🔥 今日最殺 Top 5</h2><div class="topgrid">'+top.map((x,i)=>`<article class="topcard"><div class="rank">#${i+1}</div><div class="cat">${esc(x.cat)} · ${esc(x.region||'全台/線上')}</div><h3>${esc(x.title)}</h3>${x.discount?`<div class="bigdisc">${esc(x.discount)}</div>`:''}${x.priceText?`<p class="priceline">${esc(x.priceText)}</p>`:''}${x.saveText?`<p class="saveline">約省／門檻：${esc(x.saveText)}</p>`:''}<p class="detail">${x.deadline?(()=>{const l=daysLeft(x.deadline);return (l===0?'⏰今天截止！':l===1?'⏰明天截止':'剩 '+l+' 天')+'（至 '+esc(x.deadline)+'）'})():'期限未明示'}</p>${x.source?`<a href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">來源 ↗</a>`:''}</article>`).join('')+'</div>';
