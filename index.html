@@ -205,7 +205,7 @@ function render(){
       ${x.saveText?`<p class="saveline">約省／門檻：${esc(x.saveText)}</p>`:''}
       <p><span class="region">📍 ${esc(x.region||'全台/線上')}</span>${x.spec?` <span class="spec">規格：${esc(x.spec)}</span>`:''}</p>
       <p class="detail">${esc(x.detail)}</p>${code}
-      <div class="meta">${dl}${unv}${src}<button type="button" class="favbtn" data-fav="${esc(favKey(x))}" aria-pressed="${favs.has(favKey(x))}" style="border:2px solid #f59e0b;background:${favs.has(favKey(x))?'#f59e0b':'#fff'};color:${favs.has(favKey(x))?'#fff':'#92400e'};border-radius:999px;padding:2px 12px;font-weight:800;cursor:pointer;font-family:inherit">${favs.has(favKey(x))?'⭐已收藏':'☆收藏'}</button></div></article>`;
+      <div class="meta">${dl}${unv}${src}<button type="button" class="favbtn" data-fav="${esc(favKey(x))}" aria-pressed="${favs.has(favKey(x))}" style="border:2px solid #f59e0b;background:${favs.has(favKey(x))?'#f59e0b':'#fff'};color:${favs.has(favKey(x))?'#fff':'#92400e'};border-radius:999px;padding:2px 12px;font-weight:800;cursor:pointer;font-family:inherit">${favs.has(favKey(x))?'⭐已收藏':'☆收藏'}</button><button type="button" class="sharebtn" data-share="${esc(x.title+'｜'+(x.priceText||x.discount||'')+'｜期限：'+(x.deadline||'未明示')+'｜來源：'+(x.source||'尚未查證'))}" style="border:2px solid #0ea5e9;background:#fff;color:#0369a1;border-radius:999px;padding:2px 12px;font-weight:800;cursor:pointer;font-family:inherit">📋複製分享</button></div></article>`;
   }).join('')||'<p class="empty">這個分類／搜尋條件目前沒有優惠，換個關鍵字看看。</p>';
   document.querySelectorAll('.code').forEach(el=>{
     const copy=()=>{navigator.clipboard&&navigator.clipboard.writeText(el.dataset.code);
@@ -213,6 +213,7 @@ function render(){
     el.onclick=copy;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();copy()}};
   });
   document.querySelectorAll('.favbtn').forEach(el=>{el.onclick=()=>{const k=el.dataset.fav;favs.has(k)?favs.delete(k):favs.add(k);saveFavs();render()}});
+  document.querySelectorAll('.sharebtn').forEach(el=>{el.onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText(el.dataset.share);el.textContent='✅已複製';setTimeout(()=>el.textContent='📋複製分享',1500)}});
   const fb=document.getElementById('favOnly');fb.textContent='⭐只看收藏'+(favs.size?'（'+favs.size+'）':'');
 }
 </script></body></html>
