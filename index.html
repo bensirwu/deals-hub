@@ -53,7 +53,7 @@ h1{margin:0;font-size:1.65rem;line-height:1.25;letter-spacing:.02em}
 </div>
 <nav class="tabs" id="tabs" aria-label="優惠分類"></nav></div>
 <section class="top5" id="top5" aria-label="今日最殺Top5"></section>
-<p id="count" style="max-width:1024px;margin:10px auto 0;padding:0 14px;font-weight:800;color:#92400e" aria-live="polite"></p><details class="rules"><summary>ℹ️ 使用說明與免責提醒</summary><p>每6小時只收集一次，同一份資料同步更新本頁與空間版。拉拉熊全部歸在「拉拉熊」分類（不置頂）。疑似Bug可能被取消／不保證出票，出票確認前勿訂不可退住宿。可依期限／折扣／最新／價格排序，過期自動不顯示。搜尋支援模糊比對（部分字／打錯一字也可找）。價格、期限與條件以來源頁面為準；標「尚未查證」者下單前請先點來源確認；「✅官方確認」為官方來源。🎉連假／節慶可用篩選含跨年、元旦、連假、節慶相關優惠。</p></details><main class="grid" id="grid"></main>
+<p id="count" style="max-width:1024px;margin:10px auto 0;padding:0 14px;font-weight:800;color:#92400e" aria-live="polite"></p><details class="rules"><summary>ℹ️ 使用說明與免責提醒</summary><p>每6小時只收集一次，同一份資料同步更新本頁與空間版。拉拉熊全部歸在「拉拉熊」分類（不置頂）。疑似Bug可能被取消／不保證出票，出票確認前勿訂不可退住宿。可依期限／折扣／最新／價格排序，過期自動不顯示。搜尋支援模糊比對（部分字／打錯一字也可找）。價格、期限與條件以來源頁面為準；標「尚未查證」者下單前請先點來源確認；「✅官方確認」為官方來源。🎉連假／節慶可用篩選含跨年、元旦、連假、節慶相關優惠。</p></details><main class="grid" id="grid"></main><button id="backTop" type="button" aria-label="回到頂部" style="position:fixed;right:14px;bottom:18px;z-index:50;border:2px solid #e11d48;background:#fff;color:#be123c;border-radius:999px;padding:10px 14px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);display:none">↑ 頂部</button>
 <footer>價格、期限與條件以來源頁面為準 · 阿芝整理</footer>
 <script>
 const ORDER=['疑似Bug','拉拉熊','機票','住宿','優惠碼','特賣快閃','品牌折扣','信用卡','3C購物','吃喝日常'];
@@ -219,4 +219,5 @@ function render(){
   const rf=document.getElementById('resetFilters');if(rf)rf.onclick=()=>document.getElementById('clearFilters').click();
   const fb=document.getElementById('favOnly');fb.textContent='⭐只看收藏'+(favs.size?'（'+favs.size+'）':'');
 }
+const bt=document.getElementById('backTop');addEventListener('scroll',()=>{bt.style.display=scrollY>600?'block':'none'},{passive:true});bt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 </script></body></html>
