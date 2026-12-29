@@ -211,7 +211,7 @@ function render(){
   const base=deals.filter(x=>
     !(cur==='全部'&&!query&&!favOnly&&bugTier(x)===2)&&
     (cur==='全部'||x.cat===cur)&&(!codeOnly||x.code)&&(!region||(x.region||'全台/線上')===region)&&
-    (!todayOnly||!x.deadline||daysLeft(x.deadline)>=0)&&(!bogoOnly||/買一送一|買大送大/.test((x.discount||'')+x.title+x.detail))&&(!weekendOnly||!x.deadline||daysLeft(x.deadline)>=weekendOffset())&&(!soonOnly||(x.deadline&&daysLeft(x.deadline)>=0&&daysLeft(x.deadline)<=3))&&(!tonightOnly||(x.deadline&&daysLeft(x.deadline)>=0&&daysLeft(x.deadline)<=1))&&(!confirmedOnly||x.confidence==='confirmed')&&(!favOnly||favs.has(favKey(x)))&&(!newOnly||String(x.detail||'').startsWith('【本場新增】'))&&(!regOnly||/登錄|開搶|搶券|限量搶/.test(x.title+(x.detail||'')))&&(!newYearOnly||/跨年|元旦|連假|節慶|春節|過年|清明|端午|中秋|雙十|12\/31|1\/1/.test(x.title+(x.detail||''))||(x.deadline>='2026-12-31'&&x.deadline<='2027-01-04')));
+    (!todayOnly||!x.deadline||daysLeft(x.deadline)>=0)&&(!bogoOnly||/買一送一|買大送大/.test((x.discount||'')+x.title+x.detail))&&(!weekendOnly||!x.deadline||daysLeft(x.deadline)>=weekendOffset())&&(!soonOnly||(x.deadline&&daysLeft(x.deadline)>=0&&daysLeft(x.deadline)<=3))&&(!tonightOnly||(x.deadline&&daysLeft(x.deadline)>=0&&daysLeft(x.deadline)<=1))&&(!confirmedOnly||x.confidence==='confirmed'||x.confidence==='verified')&&(!favOnly||favs.has(favKey(x)))&&(!newOnly||String(x.detail||'').startsWith('【本場新增】'))&&(!regOnly||/登錄|開搶|搶券|限量搶/.test(x.title+(x.detail||'')))&&(!newYearOnly||/跨年|元旦|連假|節慶|春節|過年|清明|端午|中秋|雙十|12\/31|1\/1/.test(x.title+(x.detail||''))||(x.deadline>='2026-12-31'&&x.deadline<='2027-01-04')));
   const allowTypo=!!query&&!base.some(x=>fuseMatch(x,query,false));
   const list=sorted(base.filter(x=>fuseMatch(x,query,allowTypo)));
   document.getElementById('count').textContent='目前顯示 '+list.length+' 筆有效優惠'+(cur!=='全部'?'（'+cur+'）':'');
@@ -222,7 +222,7 @@ function render(){
     const bear=isBear(x),left=x.deadline?daysLeft(x.deadline):null;
     const dl=left===null?'<span class="dl none">期限未明示・以來源為準</span>'
       :`<span class="dl${left<=3?' hot':''}">${left===0?'今天截止！':left===1?'明天截止':'剩 '+left+' 天'}（至 ${esc(x.deadline)}）</span>`;
-    const unv=x.confidence==='confirmed'?'<span class="unv" style="background:#dcfce7;color:#166534">✅官方確認</span>':(/尚未查證|小道消息/.test(x.detail)?'<span class="unv">尚未查證</span>':'');
+    const unv=(x.confidence==='confirmed'||x.confidence==='verified')?'<span class="unv" style="background:#dcfce7;color:#166534">✅官方確認</span>':(/尚未查證|小道消息/.test(x.detail)?'<span class="unv">尚未查證</span>':'');
     const code=x.code?`<p><button type="button" class="copycode" data-code="${esc(x.code)}">📋 複製：${esc(x.code)}</button>${srcUrl(x)?` <a href="${esc(srcUrl(x))}" target="_blank" rel="noopener noreferrer">前往來源 ↗</a>`:''}</p>`:'';
     const src=srcUrl(x)?`<a href="${esc(srcUrl(x))}" target="_blank" rel="noopener noreferrer">來源：${esc(srcName(x))} ↗</a>`:'<span>來源：尚未查證</span>';
     return `<article class="card${bear?' bear':''}${left!==null&&left<=3?' urgent':''}">
