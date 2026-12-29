@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- asia-bug-v1 open-props-lucide-v1 ui-parts-v1 2026-12-29 --><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><!-- asia-bug-v1 open-props-lucide-v1 ui-parts-v1 upd-date-v1 2026-12-30 --><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>便宜訊息整理站</title>
 <meta name="description" content="每6小時收集一次的便宜訊息：疑似Bug、拉拉熊、機票、住宿、優惠碼、特賣快閃、品牌折扣、信用卡、3C購物、吃喝日常。">
 <style>
@@ -158,7 +158,7 @@ fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   document.getElementById('regionSel').innerHTML='<option value="">全部地區</option>'+regs.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('');
   const bearN=deals.filter(x=>x.cat==='拉拉熊').length;
   updatedAt=d.updated_at||'';
-  document.getElementById('upd').textContent='每6小時更新（最後更新：'+String(updatedAt).slice(-5)+'）｜目前顯示 '+deals.length+' 筆有效優惠';
+  document.getElementById('upd').textContent='每6小時更新（最後更新：'+String(updatedAt)+'）｜目前顯示 '+deals.length+' 筆有效優惠';
   render();
 }).catch(()=>{document.getElementById('upd').textContent='資料載入失敗，請重新整理再試。'});
 document.getElementById('q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render()});
@@ -215,7 +215,7 @@ function render(){
   const allowTypo=!!query&&!base.some(x=>fuseMatch(x,query,false));
   const list=sorted(base.filter(x=>fuseMatch(x,query,allowTypo)));
   document.getElementById('count').textContent='目前顯示 '+list.length+' 筆有效優惠'+(cur!=='全部'?'（'+cur+'）':'');
-  if(updatedAt)document.getElementById('upd').textContent='每6小時更新（最後更新：'+String(updatedAt).slice(-5)+'）｜目前顯示 '+list.length+' 筆有效優惠';
+  if(updatedAt)document.getElementById('upd').textContent='每6小時更新（最後更新：'+String(updatedAt)+'）｜目前顯示 '+list.length+' 筆有效優惠';
   const anyFilter=cur!=='全部'||query||codeOnly||todayOnly||bogoOnly||weekendOnly||soonOnly||tonightOnly||confirmedOnly||favOnly||newYearOnly||newOnly||regOnly||region||sortMode!=='deadline';
   document.getElementById('clearFilters').style.display=anyFilter?'':'none';
   document.getElementById('grid').innerHTML=list.map(x=>{
