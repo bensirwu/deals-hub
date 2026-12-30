@@ -214,7 +214,7 @@ function render(){
     (!todayOnly||!x.deadline||daysLeft(x.deadline)>=0)&&(!bogoOnly||/買一送一|買大送大/.test((x.discount||'')+x.title+x.detail))&&(!weekendOnly||!x.deadline||daysLeft(x.deadline)>=weekendOffset())&&(!soonOnly||(x.deadline&&daysLeft(x.deadline)>=0&&daysLeft(x.deadline)<=3))&&(!tonightOnly||(x.deadline&&daysLeft(x.deadline)>=0&&daysLeft(x.deadline)<=1))&&(!confirmedOnly||x.confidence==='confirmed'||x.confidence==='verified')&&(!favOnly||favs.has(favKey(x)))&&(!newOnly||String(x.detail||'').startsWith('【本場新增】'))&&(!regOnly||/登錄|開搶|搶券|限量搶/.test(x.title+(x.detail||'')))&&(!newYearOnly||/跨年|元旦|連假|節慶|春節|過年|清明|端午|中秋|雙十|12\/31|1\/1/.test(x.title+(x.detail||''))||(x.deadline>='2026-12-31'&&x.deadline<='2027-01-04')));
   const allowTypo=!!query&&!base.some(x=>fuseMatch(x,query,false));
   const list=sorted(base.filter(x=>fuseMatch(x,query,allowTypo)));
-  document.getElementById('count').textContent='目前顯示 '+list.length+' 筆有效優惠'+(cur!=='全部'?'（'+cur+'）':'');
+  const todayN=deals.filter(x=>x.deadline&&daysLeft(x.deadline)===0).length;document.getElementById('count').textContent='目前顯示 '+list.length+' 筆有效優惠'+(cur!=='全部'?'（'+cur+'）':'')+(todayN?'｜⏰今天截止 '+todayN+' 筆，點「今明截止」集中看':'');
   if(updatedAt)document.getElementById('upd').textContent='每6小時更新（最後更新：'+String(updatedAt)+'）｜目前顯示 '+list.length+' 筆有效優惠';
   const anyFilter=cur!=='全部'||query||codeOnly||todayOnly||bogoOnly||weekendOnly||soonOnly||tonightOnly||confirmedOnly||favOnly||newYearOnly||newOnly||regOnly||region||sortMode!=='deadline';
   document.getElementById('clearFilters').style.display=anyFilter?'':'none';
