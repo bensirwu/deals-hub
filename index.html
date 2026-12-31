@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- asia-bug-v1 open-props-lucide-v1 ui-parts-v1 upd-date-v1 anim-v1 anim-v2 cat-scroll-v1 2026-12-31 --><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><!-- asia-bug-v1 open-props-lucide-v1 ui-parts-v1 upd-date-v1 anim-v1 anim-v2 anim-v3 cat-scroll-v1 2026-12-31 --><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>便宜訊息整理站</title>
 <meta name="description" content="每6小時收集一次的便宜訊息：疑似Bug、拉拉熊、機票、住宿、優惠碼、特賣快閃、品牌折扣、信用卡、3C購物、吃喝日常。">
 <style>
@@ -81,6 +81,14 @@ button:active{transform:scale(.96)}
 #q{transition:box-shadow .2s ease,border-color .2s ease}
 #q:focus{outline:none;border-color:#e08a3c;box-shadow:0 0 0 3px rgba(224,138,60,.35)}
 @media(prefers-reduced-motion:reduce){.tabs button.on,.filters button.on{animation:none!important}button:active{transform:none}#q{transition:none}}
+</style><style>/* anim-v3 2027-01-01 meeting: new-year shine + new badge bounce + top float, no extra requests */
+@keyframes shineSweep{0%{background-position:-120% 0}100%{background-position:220% 0}}
+@keyframes newBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes topFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.topcard{background-image:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%),linear-gradient(135deg,#fff1f2,var(--surface-1));background-size:220% 100%,100% 100%;animation:shineSweep 3.2s ease-in-out infinite}
+.newbadge{display:inline-block;animation:newBounce 1.6s ease-in-out infinite}
+#toTop{animation:topFloat 2.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.topcard,.newbadge,#toTop{animation:none!important}}
 </style></head>
 <body>
 <header><div class="wrap">
@@ -292,7 +300,7 @@ function render(){
       ${x.discount?`<div><span class="bigdisc">${esc(x.discount)}</span></div>`:''}${x.priceText?`<p class="priceline">${esc(x.priceText)}</p>`:''}
       ${x.saveText?`<p class="saveline">約省／門檻：${esc(x.saveText)}</p>`:''}
       <p><span class="region">📍 ${esc(x.region||'全台/線上')}</span>${x.spec?` <span class="spec">規格：${esc(x.spec)}</span>`:''}</p>
-      <p class="detail">${String(x.detail||'').startsWith('【本場新增】')?'<span class="unv" style="background:#dbeafe;color:#1d4ed8">🆕本場新增</span> ':''}${esc(String(x.detail||'').replace(/^【本場新增】/,''))}</p>${code}
+      <p class="detail">${String(x.detail||'').startsWith('【本場新增】')?'<span class="unv" style="background:#dbeafe;color:#1d4ed8"><span class="newbadge">🆕本場新增</span></span> ':''}${esc(String(x.detail||'').replace(/^【本場新增】/,''))}</p>${code}
       <div class="meta">${dl}${unv}${src}<button type="button" class="favbtn" data-fav="${esc(favKey(x))}" aria-pressed="${favs.has(favKey(x))}" style="border:2px solid var(--accent-5);background:${favs.has(favKey(x))?'var(--accent-5)':'#fff'};color:${favs.has(favKey(x))?'#fff':'#92400e'};border-radius:999px;padding:2px 12px;font-weight:800;cursor:pointer;font-family:inherit">${favs.has(favKey(x))?'⭐已收藏':'☆收藏'}</button><button type="button" class="sharebtn" data-share="${esc(x.title+'｜'+(x.priceText||x.discount||'')+'｜期限：'+(x.deadline||'未明示')+'｜來源：'+(x.source||'尚未查證'))}" style="border:2px solid #0ea5e9;background:#fff;color:#0369a1;border-radius:999px;padding:2px 12px;font-weight:800;cursor:pointer;font-family:inherit">📋複製分享</button></div></article>`;
   }).join('')||(deals.length?'<p class="empty">找不到符合條件的優惠。<br><button type="button" id="resetFilters" style="margin-top:10px;border:2px solid var(--brand-6);background:#fff;color:var(--brand-7);border-radius:999px;padding:8px 18px;font-weight:800;font-family:inherit;cursor:pointer">一鍵重置篩選</button></p>':'<p class="empty">載入中…</p>');
   document.querySelectorAll('.copycode').forEach(el=>{el.onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText(el.dataset.code);el.textContent='✅ 已複製';setTimeout(()=>el.textContent='📋 複製：'+el.dataset.code,1500)}});
