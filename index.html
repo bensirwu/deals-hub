@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- asia-bug-v1 open-props-lucide-v1 ui-parts-v1 upd-date-v1 anim-v1 2026-12-31 --><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><!-- asia-bug-v1 open-props-lucide-v1 ui-parts-v1 upd-date-v1 anim-v1 cat-scroll-v1 2026-12-31 --><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>便宜訊息整理站</title>
 <meta name="description" content="每6小時收集一次的便宜訊息：疑似Bug、拉拉熊、機票、住宿、優惠碼、特賣快閃、品牌折扣、信用卡、3C購物、吃喝日常。">
 <style>
@@ -177,32 +177,32 @@ fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
 document.getElementById('q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render()});
 document.getElementById('todayOnly').addEventListener('click',e=>{
   todayOnly=!todayOnly;e.currentTarget.classList.toggle('on',todayOnly);
-  e.currentTarget.setAttribute('aria-pressed',todayOnly);render();
+  e.currentTarget.setAttribute('aria-pressed',todayOnly);render();scrollToList();
 });
-document.getElementById('bogoOnly').addEventListener('click',e=>{bogoOnly=!bogoOnly;e.currentTarget.classList.toggle('on',bogoOnly);e.currentTarget.setAttribute('aria-pressed',bogoOnly);render()});
+document.getElementById('bogoOnly').addEventListener('click',e=>{bogoOnly=!bogoOnly;e.currentTarget.classList.toggle('on',bogoOnly);e.currentTarget.setAttribute('aria-pressed',bogoOnly);render();scrollToList()});
 function weekendOffset(){const dow=new Date(taipeiToday()+'T00:00:00Z').getUTCDay();return (dow===0||dow===6)?0:6-dow}
-document.getElementById('weekendOnly').addEventListener('click',e=>{weekendOnly=!weekendOnly;e.currentTarget.classList.toggle('on',weekendOnly);e.currentTarget.setAttribute('aria-pressed',weekendOnly);render()});
-document.getElementById('todayDeadlineOnly').addEventListener('click',e=>{todayDeadlineOnly=!todayDeadlineOnly;e.currentTarget.classList.toggle('on',todayDeadlineOnly);e.currentTarget.setAttribute('aria-pressed',todayDeadlineOnly);render()});
-document.getElementById('tonightOnly').addEventListener('click',e=>{tonightOnly=!tonightOnly;e.currentTarget.classList.toggle('on',tonightOnly);e.currentTarget.setAttribute('aria-pressed',tonightOnly);render()});
-document.getElementById('newYearOnly').addEventListener('click',e=>{newYearOnly=!newYearOnly;e.currentTarget.classList.toggle('on',newYearOnly);e.currentTarget.setAttribute('aria-pressed',newYearOnly);render()});
-document.getElementById('soonOnly').addEventListener('click',e=>{soonOnly=!soonOnly;e.currentTarget.classList.toggle('on',soonOnly);e.currentTarget.setAttribute('aria-pressed',soonOnly);render()});
-document.getElementById('confirmedOnly').addEventListener('click',e=>{confirmedOnly=!confirmedOnly;e.currentTarget.classList.toggle('on',confirmedOnly);e.currentTarget.setAttribute('aria-pressed',confirmedOnly);render()});
-document.getElementById('favOnly').addEventListener('click',e=>{favOnly=!favOnly;e.currentTarget.classList.toggle('on',favOnly);e.currentTarget.setAttribute('aria-pressed',favOnly);render()});
-document.getElementById('newOnly').addEventListener('click',e=>{newOnly=!newOnly;e.currentTarget.classList.toggle('on',newOnly);e.currentTarget.setAttribute('aria-pressed',newOnly);render()});
-document.getElementById('regOnly').addEventListener('click',e=>{regOnly=!regOnly;e.currentTarget.classList.toggle('on',regOnly);e.currentTarget.setAttribute('aria-pressed',regOnly);render()});
+document.getElementById('weekendOnly').addEventListener('click',e=>{weekendOnly=!weekendOnly;e.currentTarget.classList.toggle('on',weekendOnly);e.currentTarget.setAttribute('aria-pressed',weekendOnly);render();scrollToList()});
+document.getElementById('todayDeadlineOnly').addEventListener('click',e=>{todayDeadlineOnly=!todayDeadlineOnly;e.currentTarget.classList.toggle('on',todayDeadlineOnly);e.currentTarget.setAttribute('aria-pressed',todayDeadlineOnly);render();scrollToList()});
+document.getElementById('tonightOnly').addEventListener('click',e=>{tonightOnly=!tonightOnly;e.currentTarget.classList.toggle('on',tonightOnly);e.currentTarget.setAttribute('aria-pressed',tonightOnly);render();scrollToList()});
+document.getElementById('newYearOnly').addEventListener('click',e=>{newYearOnly=!newYearOnly;e.currentTarget.classList.toggle('on',newYearOnly);e.currentTarget.setAttribute('aria-pressed',newYearOnly);render();scrollToList()});
+document.getElementById('soonOnly').addEventListener('click',e=>{soonOnly=!soonOnly;e.currentTarget.classList.toggle('on',soonOnly);e.currentTarget.setAttribute('aria-pressed',soonOnly);render();scrollToList()});
+document.getElementById('confirmedOnly').addEventListener('click',e=>{confirmedOnly=!confirmedOnly;e.currentTarget.classList.toggle('on',confirmedOnly);e.currentTarget.setAttribute('aria-pressed',confirmedOnly);render();scrollToList()});
+document.getElementById('favOnly').addEventListener('click',e=>{favOnly=!favOnly;e.currentTarget.classList.toggle('on',favOnly);e.currentTarget.setAttribute('aria-pressed',favOnly);render();scrollToList()});
+document.getElementById('newOnly').addEventListener('click',e=>{newOnly=!newOnly;e.currentTarget.classList.toggle('on',newOnly);e.currentTarget.setAttribute('aria-pressed',newOnly);render();scrollToList()});
+document.getElementById('regOnly').addEventListener('click',e=>{regOnly=!regOnly;e.currentTarget.classList.toggle('on',regOnly);e.currentTarget.setAttribute('aria-pressed',regOnly);render();scrollToList()});
 document.getElementById('bigFont').addEventListener('click',e=>{const on=document.documentElement.style.fontSize!=='20px';document.documentElement.style.fontSize=on?'20px':'';e.currentTarget.classList.toggle('on',on);e.currentTarget.setAttribute('aria-pressed',on);try{localStorage.setItem('deals-bigfont',on?'1':'')}catch(_){}});
 try{if(localStorage.getItem('deals-bigfont')){document.documentElement.style.fontSize='20px';const b=document.getElementById('bigFont');b.classList.add('on');b.setAttribute('aria-pressed','true')}}catch(_){}
-document.getElementById('sortSel').addEventListener('change',e=>{sortMode=e.target.value;render()});
-document.getElementById('regionSel').addEventListener('change',e=>{region=e.target.value;render()});
+document.getElementById('sortSel').addEventListener('change',e=>{sortMode=e.target.value;render();scrollToList()});
+document.getElementById('regionSel').addEventListener('change',e=>{region=e.target.value;render();scrollToList()});
 document.getElementById('codeOnly').addEventListener('click',e=>{
   codeOnly=!codeOnly;e.currentTarget.classList.toggle('on',codeOnly);
-  e.currentTarget.setAttribute('aria-pressed',codeOnly);render();
+  e.currentTarget.setAttribute('aria-pressed',codeOnly);render();scrollToList();
 });
 document.getElementById('clearFilters').addEventListener('click',()=>{
   cur='全部';query='';codeOnly=todayOnly=bogoOnly=weekendOnly=soonOnly=tonightOnly=todayDeadlineOnly=confirmedOnly=favOnly=newYearOnly=newOnly=regOnly=false;region='';sortMode='deadline';
   document.getElementById('q').value='';document.getElementById('regionSel').value='';document.getElementById('sortSel').value='deadline';
   for(const id of ['codeOnly','todayOnly','bogoOnly','weekendOnly','soonOnly','tonightOnly','todayDeadlineOnly','confirmedOnly','favOnly','newYearOnly','newOnly','regOnly']){const b=document.getElementById(id);b.classList.remove('on');b.setAttribute('aria-pressed','false')}
-  render();
+  render();scrollToList();
 });
 function discScore(x){const t=(x.discount||'')+' '+(x.saveText||'')+' '+x.title;let m=t.match(/([\d.]+)折/);if(m)return (10-parseFloat(m[1]))*20; m=t.match(/折NT\$([\d,]+)|最高(?:折|省|現折)([\d,]+)|省([\d,]+)元|送([\d,]+)/);if(m)return Math.min(90,parseInt((m[1]||m[2]||m[3]||m[4]).replace(/,/g,''))/200); if(/買一送一|免費/.test(t))return 80; m=t.match(/回饋([\d.]+)%/);if(m)return parseFloat(m[1])*4; return 10}
 function saveNum(x){const m=String(x.saveText||'').replace(/,/g,'').match(/\d+(\.\d+)?/);return m?parseFloat(m[0]):-1}
@@ -213,6 +213,18 @@ function renderTop5(){
   const topScore=x=>discScore(x)+(x.deadline&&daysLeft(x.deadline)<=3?30:0);const top=deals.filter(x=>x.cat!=='疑似Bug').sort((a,b)=>topScore(b)-topScore(a)||String(a.deadline||'9999').localeCompare(String(b.deadline||'9999'))).slice(0,5);
   document.getElementById('top5').innerHTML='<h2>🔥 今日最殺 Top 5</h2><div class="topgrid">'+top.map((x,i)=>`<article class="topcard" style="--i:${i}"><div class="rank">#${i+1}</div><div class="cat">${esc(x.cat)} · ${esc(x.region||'全台/線上')}</div><h3>${esc(x.title)}</h3>${x.discount?`<div class="bigdisc">${esc(x.discount)}</div>`:''}${x.priceText?`<p class="priceline">${esc(x.priceText)}</p>`:''}${x.saveText?`<p class="saveline">約省／門檻：${esc(x.saveText)}</p>`:''}<p class="detail">${x.deadline?(()=>{const l=daysLeft(x.deadline);return (l===0?'⏰今天截止！':l===1?'⏰明天截止':'剩 '+l+' 天')+'（至 '+esc(x.deadline)+'）'})():'期限未明示'}</p>${srcUrl(x)?`<a href="${esc(srcUrl(x))}" target="_blank" rel="noopener noreferrer">來源：${esc(srcName(x))} ↗</a>`:''}</article>`).join('')+'</div>';
 }
+/* cat-scroll-v1: after category/filter/sort change, jump to first card */
+function scrollToList(){
+  requestAnimationFrame(()=>{
+    const tb=document.querySelector('.toolbar');
+    const off=(tb?tb.offsetHeight:0)+8;
+    const target=document.querySelector('#grid .card')||document.getElementById('count');
+    if(!target)return;
+    const y=target.getBoundingClientRect().top+window.scrollY-off;
+    const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:Math.max(0,y),behavior:reduced?'auto':'smooth'});
+  });
+}
 function render(){
   renderTop5();
   const cats=['全部',...ORDER.filter(c=>deals.some(x=>x.cat===c)),
@@ -221,7 +233,7 @@ function render(){
     const n=c==='全部'?deals.length:deals.filter(x=>x.cat===c).length;
     return `<button type="button" class="${c===cur?'on':''}" aria-pressed="${c===cur}" data-cat="${esc(c)}">${esc(c)}<span class="n">${n}</span></button>`;
   }).join('');
-  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{cur=b.dataset.cat;render()});
+  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{cur=b.dataset.cat;render();scrollToList()});
   const base=deals.filter(x=>
     !(cur==='全部'&&!query&&!favOnly&&bugTier(x)===2)&&
     (cur==='全部'||x.cat===cur)&&(!codeOnly||x.code)&&(!region||(x.region||'全台/線上')===region)&&
