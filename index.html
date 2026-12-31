@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- asia-bug-v1 open-props-lucide-v1 ui-parts-v1 upd-date-v1 2026-12-30 --><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><!-- asia-bug-v1 open-props-lucide-v1 ui-parts-v1 upd-date-v1 anim-v1 2026-12-31 --><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>便宜訊息整理站</title>
 <meta name="description" content="每6小時收集一次的便宜訊息：疑似Bug、拉拉熊、機票、住宿、優惠碼、特賣快閃、品牌折扣、信用卡、3C購物、吃喝日常。">
 <style>
@@ -52,6 +52,19 @@ button:focus-visible,.filters select:focus-visible,a:focus-visible{outline:3px s
 .card,.topcard{transition:transform .18s ease,box-shadow .18s ease}
 .cat,.region,.rank{border-radius:999px;letter-spacing:.01em}
 @media(prefers-reduced-motion:reduce){button,.card,.topcard{transition:none}button:hover,.card:hover,.topcard:hover{transform:none}}
+</style>
+<style>/* anim-v1 2026-12-31 meeting: lively motion, no extra requests */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pulseBadge{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes headShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes bearWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+header{background-size:180% 180%;animation:headShift 14s ease infinite}
+.card,.topcard{animation:fadeUp .38s ease both;animation-delay:calc(min(var(--i,0),12)*35ms)}
+.topcard .rank{display:inline-block;animation:pulseBadge 1.8s ease-in-out infinite}
+.dl.hot{animation:pulseBadge 1.6s ease-in-out infinite}
+.card.bear:hover .bearbadge{animation:bearWiggle .45s ease}
+.tabs button,.filters button{transition:transform .15s ease,background-color .2s ease,color .2s ease}
+@media(prefers-reduced-motion:reduce){header,.card,.topcard,.topcard .rank,.dl.hot,.card.bear:hover .bearbadge{animation:none!important}}
 </style>
 </head>
 <body>
@@ -198,7 +211,7 @@ function bugTier(x){if(x.cat!=='疑似Bug')return 1;const t=x.title+' '+(x.regio
 function sorted(list){const a=[...list];const bt=(x,y)=>bugTier(x)-bugTier(y);if(sortMode==='save')a.sort((x,y)=>bt(x,y)||saveNum(y)-saveNum(x)||x._i-y._i);else if(sortMode==='price')a.sort((x,y)=>bt(x,y)||priceNum(x)-priceNum(y)||x._i-y._i);else if(sortMode==='discount')a.sort((x,y)=>bt(x,y)||discScore(y)-discScore(x)||((x.deadline||'9999')<(y.deadline||'9999')?-1:1));else if(sortMode==='newest')a.sort((x,y)=>bt(x,y)||x._i-y._i);else a.sort((x,y)=>bt(x,y)||((x.deadline||'9999-12-31')<(y.deadline||'9999-12-31')?-1:(x.deadline||'')>(y.deadline||'')?1:x._i-y._i));return a}
 function renderTop5(){
   const topScore=x=>discScore(x)+(x.deadline&&daysLeft(x.deadline)<=3?30:0);const top=deals.filter(x=>x.cat!=='疑似Bug').sort((a,b)=>topScore(b)-topScore(a)||String(a.deadline||'9999').localeCompare(String(b.deadline||'9999'))).slice(0,5);
-  document.getElementById('top5').innerHTML='<h2>🔥 今日最殺 Top 5</h2><div class="topgrid">'+top.map((x,i)=>`<article class="topcard"><div class="rank">#${i+1}</div><div class="cat">${esc(x.cat)} · ${esc(x.region||'全台/線上')}</div><h3>${esc(x.title)}</h3>${x.discount?`<div class="bigdisc">${esc(x.discount)}</div>`:''}${x.priceText?`<p class="priceline">${esc(x.priceText)}</p>`:''}${x.saveText?`<p class="saveline">約省／門檻：${esc(x.saveText)}</p>`:''}<p class="detail">${x.deadline?(()=>{const l=daysLeft(x.deadline);return (l===0?'⏰今天截止！':l===1?'⏰明天截止':'剩 '+l+' 天')+'（至 '+esc(x.deadline)+'）'})():'期限未明示'}</p>${srcUrl(x)?`<a href="${esc(srcUrl(x))}" target="_blank" rel="noopener noreferrer">來源：${esc(srcName(x))} ↗</a>`:''}</article>`).join('')+'</div>';
+  document.getElementById('top5').innerHTML='<h2>🔥 今日最殺 Top 5</h2><div class="topgrid">'+top.map((x,i)=>`<article class="topcard" style="--i:${i}"><div class="rank">#${i+1}</div><div class="cat">${esc(x.cat)} · ${esc(x.region||'全台/線上')}</div><h3>${esc(x.title)}</h3>${x.discount?`<div class="bigdisc">${esc(x.discount)}</div>`:''}${x.priceText?`<p class="priceline">${esc(x.priceText)}</p>`:''}${x.saveText?`<p class="saveline">約省／門檻：${esc(x.saveText)}</p>`:''}<p class="detail">${x.deadline?(()=>{const l=daysLeft(x.deadline);return (l===0?'⏰今天截止！':l===1?'⏰明天截止':'剩 '+l+' 天')+'（至 '+esc(x.deadline)+'）'})():'期限未明示'}</p>${srcUrl(x)?`<a href="${esc(srcUrl(x))}" target="_blank" rel="noopener noreferrer">來源：${esc(srcName(x))} ↗</a>`:''}</article>`).join('')+'</div>';
 }
 function render(){
   renderTop5();
@@ -219,14 +232,14 @@ function render(){
   if(updatedAt)document.getElementById('upd').textContent='每6小時更新（最後更新：'+String(updatedAt)+'）｜目前顯示 '+list.length+' 筆有效優惠';
   const anyFilter=cur!=='全部'||query||codeOnly||todayOnly||bogoOnly||weekendOnly||soonOnly||tonightOnly||todayDeadlineOnly||confirmedOnly||favOnly||newYearOnly||newOnly||regOnly||region||sortMode!=='deadline';
   document.getElementById('clearFilters').style.display=anyFilter?'':'none';
-  document.getElementById('grid').innerHTML=list.map(x=>{
+  document.getElementById('grid').innerHTML=list.map((x,idx)=>{
     const bear=isBear(x),left=x.deadline?daysLeft(x.deadline):null;
     const dl=left===null?'<span class="dl none">期限未明示・以來源為準</span>'
       :`<span class="dl${left<=3?' hot':''}">${left===0?'今天截止！':left===1?'明天截止':'剩 '+left+' 天'}（至 ${esc(x.deadline)}）</span>`;
     const unv=(x.confidence==='confirmed'||x.confidence==='verified')?'<span class="unv" style="background:#dcfce7;color:#166534">✅官方確認</span>':(/尚未查證|小道消息/.test(x.detail)?'<span class="unv">尚未查證</span>':'');
     const code=x.code?`<p><button type="button" class="copycode" data-code="${esc(x.code)}">📋 複製：${esc(x.code)}</button>${srcUrl(x)?` <a href="${esc(srcUrl(x))}" target="_blank" rel="noopener noreferrer">前往來源 ↗</a>`:''}</p>`:'';
     const src=srcUrl(x)?`<a href="${esc(srcUrl(x))}" target="_blank" rel="noopener noreferrer">來源：${esc(srcName(x))} ↗</a>`:'<span>來源：尚未查證</span>';
-    return `<article class="card${bear?' bear':''}${left!==null&&left<=3?' urgent':''}">
+    return `<article class="card${bear?' bear':''}${left!==null&&left<=3?' urgent':''}" style="--i:${idx}">
       ${bear?'<div><span class="bearbadge">🧸 拉拉熊</span></div>':''}${x.cat==='疑似Bug'?'<div><span class="bearbadge">'+(bugTier(x)===0?'🌏 亞洲航線優先':'非亞洲航線 · 降權')+' · ⚠️風險：可能取消／改價</span></div>':''}
       <div class="cat">${esc(x.cat)}${x.merchant?' · '+esc(x.merchant):''}</div><h3>${esc(x.title)}</h3>
       ${x.discount?`<div><span class="bigdisc">${esc(x.discount)}</span></div>`:''}${x.priceText?`<p class="priceline">${esc(x.priceText)}</p>`:''}
