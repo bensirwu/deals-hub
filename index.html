@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- asia-bug-v1 open-props-lucide-v1 ui-parts-v1 upd-date-v1 anim-v1 anim-v2 anim-v3 anim-v4 anim-v5 cat-scroll-v1 2026-12-31 --><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><!-- asia-bug-v1 open-props-lucide-v1 ui-parts-v1 upd-date-v1 anim-v1 anim-v2 anim-v3 anim-v4 anim-v5 anim-v6 cat-scroll-v1 2026-12-31 --><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>便宜訊息整理站</title>
 <meta name="description" content="每6小時收集一次的便宜訊息：疑似Bug、拉拉熊、機票、住宿、優惠碼、特賣快閃、品牌折扣、信用卡、3C購物、吃喝日常。">
 <style>
@@ -102,6 +102,13 @@ button:active{transform:scale(.96)}
 .favbtn,.sharebtn{transition:transform .15s ease,box-shadow .15s ease}
 .favbtn:hover,.sharebtn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 6px 14px rgba(120,72,20,.18)}
 @media(prefers-reduced-motion:reduce){.tabs button,.filters button,.favbtn,.sharebtn{transition:none}.tabs button:hover,.filters button:hover,.favbtn:hover,.sharebtn:hover{transform:none;box-shadow:none}}
+</style><style>/* anim-v6 2027-01-01 meeting: card hover lift + hot deadline pulse + topcard hover, no extra requests */
+.card{transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(120,72,20,.16)}
+@keyframes hotPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.dl.hot{display:inline-block;animation:hotPulse 1.8s ease-in-out infinite}
+.topcard{transition:transform .18s ease}.topcard:hover{transform:translateY(-3px) rotate(-.4deg)}
+@media(prefers-reduced-motion:reduce){.card,.topcard{transition:none}.card:hover,.topcard:hover{transform:none;box-shadow:none}.dl.hot{animation:none}}
 </style></head>
 <body>
 <header><div class="wrap">
