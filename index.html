@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- asia-bug-v1 open-props-lucide-v1 ui-parts-v1 upd-date-v1 anim-v1 anim-v2 anim-v3 anim-v4 anim-v5 anim-v6 anim-v7 cat-scroll-v1 2026-12-31 --><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><!-- asia-bug-v1 open-props-lucide-v1 ui-parts-v1 upd-date-v1 anim-v1 anim-v2 anim-v3 anim-v4 anim-v5 anim-v6 anim-v7 anim-v8 cat-scroll-v1 2026-12-31 --><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>便宜訊息整理站</title>
 <meta name="description" content="每6小時收集一次的便宜訊息：疑似Bug、拉拉熊、機票、住宿、優惠碼、特賣快閃、品牌折扣、信用卡、3C購物、吃喝日常。">
 <style>
@@ -115,6 +115,14 @@ button:active{transform:scale(.96)}
 .favbtn,.sharebtn{transition:transform .15s ease}
 .favbtn:hover,.sharebtn:hover{transform:translateY(-2px) rotate(-2deg)}
 @media(prefers-reduced-motion:reduce){.priceline,.favbtn,.sharebtn{transition:none}.card:hover .priceline,.favbtn:hover,.sharebtn:hover{transform:none}}
+</style><style>/* anim-v8 2027-01-02 meeting: copycode shine sweep + source link underline slide, no extra requests */
+.copycode{position:relative;overflow:hidden;transition:transform .15s ease}
+.copycode:hover{transform:translateY(-1px) scale(1.04)}
+.copycode::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .45s ease;pointer-events:none}
+.copycode:hover::after{transform:translateX(120%)}
+.meta a{background-image:linear-gradient(currentColor,currentColor);background-size:0% 2px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .25s ease}
+.meta a:hover{background-size:100% 2px}
+@media(prefers-reduced-motion:reduce){.copycode,.copycode::after,.meta a{transition:none}.copycode:hover{transform:none}.copycode::after{display:none}}
 </style></head>
 <body>
 <header><div class="wrap">
